@@ -28,6 +28,7 @@ class ResultScreen extends StatefulWidget {
 class _ResultScreenState extends State<ResultScreen> {
   final ScreenshotController _screenshotController = ScreenshotController();
   bool _isDownloadingOverlay = false;
+  double _comparisonSliderPosition = 0.5;
 
   bool get _isVideo => widget.isVideo || widget.video != null;
 
@@ -1184,58 +1185,52 @@ class _ResultScreenState extends State<ResultScreen> {
     );
   }
 
-  Widget _buildUviBadge(num? rawScore) {
-    if (rawScore == null) return const SizedBox.shrink();
+  String _formatComparisonUvi(num? rawScore) {
+    if (rawScore == null) return '-';
+    final double score = rawScore.toDouble();
+    return score.toStringAsFixed(2);
+  }
 
-    final double uviScore = rawScore.toDouble();
-    String uviDisplay;
-    if (uviScore % 1 == 0) {
-      uviDisplay = uviScore.toInt().toString();
-    } else {
-      uviDisplay = uviScore.toString();
+  Widget _buildComparisonImage(String url, {required bool isAi}) {
+    if (url.isEmpty) {
+      return Container(
+        color: Colors.grey.shade200,
+        child: Center(
+          child: Icon(
+            isAi ? Icons.auto_awesome : Icons.image_outlined,
+            size: 48,
+            color: Colors.grey.shade400,
+          ),
+        ),
+      );
     }
 
-    Color uviColor;
-    if (uviScore < 0.0) {
-      uviColor = const Color(0xFFC62828);
-    } else if (uviScore < 0.0492) {
-      uviColor = const Color(0xFFE53935);
-    } else if (uviScore < 0.1704) {
-      uviColor = const Color(0xFFFF7043);
-    } else if (uviScore < 0.2917) {
-      uviColor = const Color(0xFFFFA000);
-    } else if (uviScore < 0.4130) {
-      uviColor = const Color(0xFF4CAF50);
-    } else if (uviScore < 0.5343) {
-      uviColor = const Color(0xFF00BFA5);
-    } else {
-      uviColor = AppTheme.primaryColor;
-    }
-
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-      decoration: BoxDecoration(
-        color: Colors.black.withValues(alpha: 0.65),
-        borderRadius: BorderRadius.circular(6),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Container(
-            width: 7,
-            height: 7,
-            decoration: BoxDecoration(color: uviColor, shape: BoxShape.circle),
+    return Image.network(
+      url,
+      fit: BoxFit.cover,
+      width: double.infinity,
+      height: double.infinity,
+      errorBuilder: (context, error, stackTrace) => Container(
+        color: Colors.grey.shade300,
+        child: Center(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(
+                isAi ? Icons.auto_awesome : Icons.broken_image,
+                size: 36,
+                color: Colors.grey.shade500,
+              ),
+              const SizedBox(height: 6),
+              Text(
+                isAi
+                    ? 'Gambar AI belum tersedia'
+                    : 'Gambar asli tidak dapat dimuat',
+                style: TextStyle(fontSize: 11, color: Colors.grey.shade600),
+              ),
+            ],
           ),
-          const SizedBox(width: 5),
-          Text(
-            'UVI $uviDisplay',
-            style: const TextStyle(
-              color: Colors.white,
-              fontSize: 11,
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-        ],
+        ),
       ),
     );
   }
@@ -1330,6 +1325,33 @@ class _ResultScreenState extends State<ResultScreen> {
             ?.scores
             ?.uviScore;
 
+    final String fileName = _isVideo
+        ? (widget.video?.originalFilename ??
+              widget.photo?.originalFilename ??
+              'video.mp4')
+        : (widget.photo?.originalFilename ??
+              widget.video?.originalFilename ??
+              'photo.jpg');
+
+    final String streetName =
+        (provider.currentSegmentation?.streetName != null &&
+            provider.currentSegmentation!.streetName.trim().isNotEmpty)
+        ? provider.currentSegmentation!.streetName.trim()
+        : ((widget.photo?.streetName != null &&
+                  widget.photo!.streetName!.trim().isNotEmpty)
+              ? widget.photo!.streetName!.trim()
+              : ((widget.video?.streetName != null &&
+                        widget.video!.streetName!.trim().isNotEmpty)
+                    ? widget.video!.streetName!.trim()
+                    : ''));
+
+    final String fileAndLocation = streetName.isNotEmpty
+        ? '$fileName · $streetName'
+        : fileName;
+
+    final String uviDisplayOld = _formatComparisonUvi(rawScoreOld);
+    final String uviDisplayNew = _formatComparisonUvi(rawScoreNew);
+
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 24.0),
       child: Column(
@@ -1371,117 +1393,422 @@ class _ResultScreenState extends State<ResultScreen> {
                 ),
                 const SizedBox(height: 18),
 
-                // Visualisasi prediktif berbasis AI title
-                const Text(
-                  'Visualisasi prediktif berbasis AI',
-                  style: TextStyle(
-                    fontWeight: FontWeight.bold,
-                    fontSize: 13,
-                    color: Colors.black87,
-                  ),
+                // Top comparison header row: "⇋ Geser untuk membandingkan" & "filename · location"
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: const [
+                        Icon(
+                          Icons.compare_arrows_rounded,
+                          size: 16,
+                          color: Color(0xFF475569),
+                        ),
+                        SizedBox(width: 6),
+                        Text(
+                          'Geser untuk membandingkan',
+                          style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w600,
+                            color: Color(0xFF475569),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        fileAndLocation,
+                        style: const TextStyle(
+                          fontSize: 11,
+                          color: Color(0xFF64748B),
+                        ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        textAlign: TextAlign.right,
+                      ),
+                    ),
+                  ],
                 ),
                 const SizedBox(height: 10),
 
-                // Generated Image
-                Stack(
-                  children: [
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(12),
-                      child: fullGeneratedUrl.isNotEmpty
-                          ? Image.network(
-                              fullGeneratedUrl,
-                              height: 200,
-                              width: double.infinity,
-                              fit: BoxFit.cover,
-                              errorBuilder: (context, error, stackTrace) =>
-                                  Container(
-                                    height: 200,
-                                    width: double.infinity,
-                                    color: Colors.grey.shade200,
-                                    child: const Center(
-                                      child: Icon(
-                                        Icons.image_not_supported_outlined,
-                                        size: 48,
-                                        color: Colors.grey,
-                                      ),
-                                    ),
-                                  ),
-                            )
-                          : Container(
-                              height: 200,
-                              width: double.infinity,
-                              color: Colors.grey.shade200,
-                              child: const Center(
-                                child: Icon(
-                                  Icons.image_outlined,
-                                  size: 48,
-                                  color: Colors.grey,
+                // Comparison Slider Container
+                Container(
+                  height: 240,
+                  width: double.infinity,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(
+                      color: const Color(0xFF1E293B),
+                      width: 1.5,
+                    ),
+                  ),
+                  clipBehavior: Clip.antiAlias,
+                  child: LayoutBuilder(
+                    builder: (context, constraints) {
+                      final totalWidth = constraints.maxWidth;
+                      final splitX = totalWidth * _comparisonSliderPosition;
+
+                      return GestureDetector(
+                        behavior: HitTestBehavior.opaque,
+                        onHorizontalDragUpdate: (details) {
+                          setState(() {
+                            _comparisonSliderPosition =
+                                (_comparisonSliderPosition +
+                                        details.delta.dx / totalWidth)
+                                    .clamp(0.0, 1.0);
+                          });
+                        },
+                        onTapDown: (details) {
+                          setState(() {
+                            _comparisonSliderPosition =
+                                (details.localPosition.dx / totalWidth).clamp(
+                                  0.0,
+                                  1.0,
+                                );
+                          });
+                        },
+                        child: Stack(
+                          children: [
+                            // 1. Bottom Layer: Sesudah / Konsep AI
+                            Positioned.fill(
+                              child: _buildComparisonImage(
+                                fullGeneratedUrl,
+                                isAi: true,
+                              ),
+                            ),
+
+                            // 2. Top Layer: Sebelum / Foto Awalan (Clipped to splitX)
+                            Positioned.fill(
+                              child: ClipRect(
+                                clipper: _BeforeImageClipper(
+                                  _comparisonSliderPosition,
+                                ),
+                                child: _buildComparisonImage(
+                                  originalUrl ?? "",
+                                  isAi: false,
                                 ),
                               ),
                             ),
-                    ),
-                    if (rawScoreNew != null)
-                      Positioned(
-                        top: 8,
-                        left: 8,
-                        child: _buildUviBadge(rawScoreNew),
-                      ),
-                  ],
-                ),
-                const SizedBox(height: 40),
 
-                // Foto Awalan
-                const Text(
-                  'Foto Awalan',
-                  style: TextStyle(
-                    fontWeight: FontWeight.bold,
-                    fontSize: 13,
-                    color: Colors.black87,
-                  ),
-                ),
-                const SizedBox(height: 10),
-
-                // Raw Image
-                Stack(
-                  children: [
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(12.0),
-                      child: originalUrl.isNotEmpty
-                          ? Image.network(
-                              originalUrl,
-                              height: 200,
-                              width: double.infinity,
-                              fit: BoxFit.cover,
-                              errorBuilder: (context, error, stackTrace) =>
-                                  Container(
-                                    height: 200,
-                                    width: double.infinity,
-                                    color: Colors.grey.shade300,
-                                    child: const Icon(
-                                      Icons.broken_image,
-                                      size: 64,
-                                      color: Colors.grey,
+                            // 3. Badges on Left (Sebelum & UVI)
+                            Positioned(
+                              top: 12,
+                              left: 12,
+                              child: Opacity(
+                                opacity: (_comparisonSliderPosition / 0.15)
+                                    .clamp(0.0, 1.0),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Container(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 10,
+                                        vertical: 5,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        color: const Color(
+                                          0xFF0F172A,
+                                        ).withValues(alpha: 0.85),
+                                        borderRadius: BorderRadius.circular(8),
+                                      ),
+                                      child: const Text(
+                                        'Sebelum',
+                                        style: TextStyle(
+                                          color: Colors.white,
+                                          fontSize: 12,
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                      ),
                                     ),
-                                  ),
-                            )
-                          : Container(
-                              height: 200,
-                              width: double.infinity,
-                              color: Colors.grey.shade300,
-                              child: const Icon(
-                                Icons.image,
-                                size: 64,
-                                color: Colors.grey,
+                                    if (rawScoreOld != null) ...[
+                                      const SizedBox(height: 5),
+                                      Container(
+                                        padding: const EdgeInsets.symmetric(
+                                          horizontal: 8,
+                                          vertical: 4,
+                                        ),
+                                        decoration: BoxDecoration(
+                                          color: const Color(
+                                            0xFF0F172A,
+                                          ).withValues(alpha: 0.85),
+                                          borderRadius: BorderRadius.circular(
+                                            6,
+                                          ),
+                                          border: Border.all(
+                                            color: const Color(
+                                              0xFF38BDF8,
+                                            ).withValues(alpha: 0.5),
+                                            width: 1,
+                                          ),
+                                        ),
+                                        child: Row(
+                                          mainAxisSize: MainAxisSize.min,
+                                          children: [
+                                            const Text(
+                                              'UVI: ',
+                                              style: TextStyle(
+                                                color: Colors.white,
+                                                fontSize: 11,
+                                                fontWeight: FontWeight.w600,
+                                              ),
+                                            ),
+                                            Text(
+                                              uviDisplayOld,
+                                              style: const TextStyle(
+                                                color: Color(0xFF38BDF8),
+                                                fontSize: 11,
+                                                fontWeight: FontWeight.bold,
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ],
+                                  ],
+                                ),
                               ),
                             ),
-                    ),
-                    if (rawScoreOld != null)
-                      Positioned(
-                        top: 8,
-                        left: 8,
-                        child: _buildUviBadge(rawScoreOld),
+
+                            // 4. Badges on Right (Sesudah · Konsep AI & UVI)
+                            Positioned(
+                              top: 12,
+                              right: 12,
+                              child: Opacity(
+                                opacity:
+                                    ((1.0 - _comparisonSliderPosition) / 0.15)
+                                        .clamp(0.0, 1.0),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.end,
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Container(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 10,
+                                        vertical: 5,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        color: Colors.white.withValues(
+                                          alpha: 0.95,
+                                        ),
+                                        borderRadius: BorderRadius.circular(8),
+                                        boxShadow: [
+                                          BoxShadow(
+                                            color: Colors.black.withValues(
+                                              alpha: 0.2,
+                                            ),
+                                            blurRadius: 4,
+                                          ),
+                                        ],
+                                      ),
+                                      child: const Text(
+                                        'Sesudah · Konsep AI',
+                                        style: TextStyle(
+                                          color: Color(0xFF0F172A),
+                                          fontSize: 12,
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                      ),
+                                    ),
+                                    if (rawScoreNew != null) ...[
+                                      const SizedBox(height: 5),
+                                      Container(
+                                        padding: const EdgeInsets.symmetric(
+                                          horizontal: 8,
+                                          vertical: 4,
+                                        ),
+                                        decoration: BoxDecoration(
+                                          color: const Color(
+                                            0xFF0F172A,
+                                          ).withValues(alpha: 0.85),
+                                          borderRadius: BorderRadius.circular(
+                                            6,
+                                          ),
+                                          border: Border.all(
+                                            color: const Color(
+                                              0xFF38BDF8,
+                                            ).withValues(alpha: 0.5),
+                                            width: 1,
+                                          ),
+                                        ),
+                                        child: Row(
+                                          mainAxisSize: MainAxisSize.min,
+                                          children: [
+                                            const Text(
+                                              'UVI: ',
+                                              style: TextStyle(
+                                                color: Colors.white,
+                                                fontSize: 11,
+                                                fontWeight: FontWeight.w600,
+                                              ),
+                                            ),
+                                            Text(
+                                              uviDisplayNew,
+                                              style: const TextStyle(
+                                                color: Color(0xFF38BDF8),
+                                                fontSize: 11,
+                                                fontWeight: FontWeight.bold,
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ],
+                                  ],
+                                ),
+                              ),
+                            ),
+
+                            // 5. Divider Line
+                            Positioned(
+                              left: splitX - 1,
+                              top: 0,
+                              bottom: 0,
+                              width: 2,
+                              child: Container(
+                                decoration: BoxDecoration(
+                                  color: Colors.white,
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: Colors.black.withValues(
+                                        alpha: 0.35,
+                                      ),
+                                      blurRadius: 3,
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+
+                            // 6. Circular Drag Handle in Middle
+                            Positioned(
+                              left: splitX - 18,
+                              top: (240 - 36) / 2,
+                              child: Container(
+                                width: 36,
+                                height: 36,
+                                decoration: BoxDecoration(
+                                  color: Colors.white,
+                                  shape: BoxShape.circle,
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: Colors.black.withValues(
+                                        alpha: 0.35,
+                                      ),
+                                      blurRadius: 8,
+                                      offset: const Offset(0, 2),
+                                    ),
+                                  ],
+                                ),
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: const [
+                                    Icon(
+                                      Icons.chevron_left_rounded,
+                                      size: 16,
+                                      color: Color(0xFF334155),
+                                    ),
+                                    Icon(
+                                      Icons.chevron_right_rounded,
+                                      size: 16,
+                                      color: Color(0xFF334155),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      );
+                    },
+                  ),
+                ),
+                const SizedBox(height: 6),
+
+                // Bottom actions row: "Lihat foto asli" - ⇋ - "Lihat konsep AI"
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 4.0),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      InkWell(
+                        borderRadius: BorderRadius.circular(8),
+                        onTap: () {
+                          setState(() {
+                            _comparisonSliderPosition = 1.0;
+                          });
+                        },
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 6,
+                            vertical: 4,
+                          ),
+                          child: Text(
+                            'Lihat foto asli',
+                            style: TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w600,
+                              color: _comparisonSliderPosition >= 0.8
+                                  ? AppTheme.primaryColor
+                                  : const Color(0xFF64748B),
+                            ),
+                          ),
+                        ),
                       ),
-                  ],
+                      InkWell(
+                        borderRadius: BorderRadius.circular(20),
+                        onTap: () {
+                          setState(() {
+                            if (_comparisonSliderPosition == 0.5) {
+                              _comparisonSliderPosition = 1.0;
+                            } else if (_comparisonSliderPosition == 1.0) {
+                              _comparisonSliderPosition = 0.0;
+                            } else {
+                              _comparisonSliderPosition = 0.5;
+                            }
+                          });
+                        },
+                        child: Container(
+                          padding: const EdgeInsets.all(6),
+                          decoration: BoxDecoration(
+                            color: Colors.grey.shade100,
+                            shape: BoxShape.circle,
+                          ),
+                          child: const Icon(
+                            Icons.swap_horiz_rounded,
+                            size: 18,
+                            color: Color(0xFF475569),
+                          ),
+                        ),
+                      ),
+                      InkWell(
+                        borderRadius: BorderRadius.circular(8),
+                        onTap: () {
+                          setState(() {
+                            _comparisonSliderPosition = 0.0;
+                          });
+                        },
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 6,
+                            vertical: 4,
+                          ),
+                          child: Text(
+                            'Lihat konsep AI',
+                            style: TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w600,
+                              color: _comparisonSliderPosition <= 0.2
+                                  ? AppTheme.primaryColor
+                                  : const Color(0xFF64748B),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
                 const SizedBox(height: 8),
 
@@ -1921,5 +2248,21 @@ class _InlineVideoPlayerState extends State<_InlineVideoPlayer> {
         ),
       ),
     );
+  }
+}
+
+class _BeforeImageClipper extends CustomClipper<Rect> {
+  final double fraction;
+
+  _BeforeImageClipper(this.fraction);
+
+  @override
+  Rect getClip(Size size) {
+    return Rect.fromLTWH(0, 0, size.width * fraction, size.height);
+  }
+
+  @override
+  bool shouldReclip(_BeforeImageClipper oldClipper) {
+    return oldClipper.fraction != fraction;
   }
 }
