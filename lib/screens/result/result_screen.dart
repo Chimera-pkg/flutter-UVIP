@@ -1263,6 +1263,24 @@ class _ResultScreenState extends State<ResultScreen> {
       }
     }
 
+    // Infographic URL taken from prediction->llm_infographic_response->infographic_url
+    final String? rawInfographicPath =
+        provider.currentPrediction?.llmInfographicResponse?.infographicUrl ??
+        widget.photo?.prediction?.llmInfographicResponse?.infographicUrl ??
+        widget.video?.prediction?.llmInfographicResponse?.infographicUrl;
+    String fullInfographicUrl = '';
+    if (rawInfographicPath != null && rawInfographicPath.isNotEmpty) {
+      if (rawInfographicPath.startsWith('http')) {
+        fullInfographicUrl = rawInfographicPath;
+      } else {
+        final cleanPath = rawInfographicPath.startsWith('/')
+            ? rawInfographicPath.substring(1)
+            : rawInfographicPath;
+        fullInfographicUrl =
+            'https://auctions-chemicals-latitude-typing.trycloudflare.com/$cleanPath';
+      }
+    }
+
     String? fullImageUrl;
     String? originalUrl;
     fullImageUrl = provider.segmentationResult?.segmentationOverlayUrl;
@@ -1818,6 +1836,132 @@ class _ResultScreenState extends State<ResultScreen> {
                   style: TextStyle(color: Colors.black54, fontSize: 10),
                   textAlign: TextAlign.center,
                 ),
+
+                // Infographic section
+                if (fullInfographicUrl.isNotEmpty) ...[
+                  const SizedBox(height: 20),
+                  const Text(
+                    'Infografis Rekomendasi AI',
+                    style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 13,
+                      color: Colors.black87,
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  GestureDetector(
+                    onTap: () {
+                      showDialog(
+                        context: context,
+                        builder: (context) => Dialog(
+                          backgroundColor: Colors.black.withValues(alpha: 0.9),
+                          insetPadding: const EdgeInsets.all(12),
+                          child: Stack(
+                            alignment: Alignment.topRight,
+                            children: [
+                              InteractiveViewer(
+                                minScale: 0.5,
+                                maxScale: 4.0,
+                                child: Center(
+                                  child: Image.network(
+                                    fullInfographicUrl,
+                                    fit: BoxFit.contain,
+                                  ),
+                                ),
+                              ),
+                              Positioned(
+                                top: 8,
+                                right: 8,
+                                child: IconButton(
+                                  icon: const Icon(
+                                    Icons.close,
+                                    color: Colors.white,
+                                    size: 26,
+                                  ),
+                                  onPressed: () => Navigator.pop(context),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      );
+                    },
+                    child: Container(
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(color: Colors.grey.shade300),
+                      ),
+                      clipBehavior: Clip.antiAlias,
+                      child: Stack(
+                        alignment: Alignment.bottomRight,
+                        children: [
+                          Image.network(
+                            fullInfographicUrl,
+                            width: double.infinity,
+                            fit: BoxFit.fitWidth,
+                            errorBuilder: (context, error, stackTrace) =>
+                                Container(
+                                  height: 180,
+                                  width: double.infinity,
+                                  color: Colors.grey.shade100,
+                                  child: Center(
+                                    child: Column(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.center,
+                                      children: [
+                                        Icon(
+                                          Icons.image_not_supported_outlined,
+                                          size: 40,
+                                          color: Colors.grey.shade400,
+                                        ),
+                                        const SizedBox(height: 6),
+                                        Text(
+                                          'Infografis tidak dapat dimuat',
+                                          style: TextStyle(
+                                            fontSize: 11,
+                                            color: Colors.grey.shade500,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                          ),
+                          Container(
+                            margin: const EdgeInsets.all(8),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 8,
+                              vertical: 4,
+                            ),
+                            decoration: BoxDecoration(
+                              color: Colors.black.withValues(alpha: 0.6),
+                              borderRadius: BorderRadius.circular(6),
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: const [
+                                Icon(
+                                  Icons.fullscreen_rounded,
+                                  color: Colors.white,
+                                  size: 14,
+                                ),
+                                SizedBox(width: 4),
+                                Text(
+                                  'Ketuk untuk perbesar',
+                                  style: TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 10,
+                                    fontWeight: FontWeight.w500,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
                 const SizedBox(height: 16),
 
                 // Button "Lihat Rekomendasi AI"

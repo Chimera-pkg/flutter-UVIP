@@ -710,6 +710,210 @@ class LlmAdviceResponseModel {
   };
 }
 
+class LlmInterventionItemModel {
+  final String? existingCondition;
+  final String? proposedIntervention;
+  final String? technicalRationale;
+  final String? uviContribution;
+  final String? regulatoryConsideration;
+
+  LlmInterventionItemModel({
+    this.existingCondition,
+    this.proposedIntervention,
+    this.technicalRationale,
+    this.uviContribution,
+    this.regulatoryConsideration,
+  });
+
+  factory LlmInterventionItemModel.fromJson(Map<String, dynamic> json) {
+    return LlmInterventionItemModel(
+      existingCondition: json['existing_condition']?.toString(),
+      proposedIntervention: json['proposed_intervention']?.toString(),
+      technicalRationale: json['technical_rationale']?.toString(),
+      uviContribution: json['uvi_contribution']?.toString(),
+      regulatoryConsideration: json['regulatory_consideration']?.toString(),
+    );
+  }
+
+  Map<String, dynamic> toJson() => {
+    'existing_condition': existingCondition,
+    'proposed_intervention': proposedIntervention,
+    'technical_rationale': technicalRationale,
+    'uvi_contribution': uviContribution,
+    'regulatory_consideration': regulatoryConsideration,
+  };
+}
+
+class LlmInfographicInterventionsModel {
+  final List<LlmInterventionItemModel> buildingVisibility;
+  final List<LlmInterventionItemModel> vegetationCoverage;
+  final List<LlmInterventionItemModel> skyOpenness;
+  final List<LlmInterventionItemModel> areaAccessibility;
+  final List<LlmInterventionItemModel> visualDominance;
+
+  LlmInfographicInterventionsModel({
+    this.buildingVisibility = const [],
+    this.vegetationCoverage = const [],
+    this.skyOpenness = const [],
+    this.areaAccessibility = const [],
+    this.visualDominance = const [],
+  });
+
+  factory LlmInfographicInterventionsModel.fromJson(Map<String, dynamic> json) {
+    List<LlmInterventionItemModel> parseList(dynamic list) {
+      if (list is List) {
+        return list
+            .map(
+              (e) => LlmInterventionItemModel.fromJson(
+                e as Map<String, dynamic>,
+              ),
+            )
+            .toList();
+      }
+      return [];
+    }
+
+    return LlmInfographicInterventionsModel(
+      buildingVisibility: parseList(json['building_visibility']),
+      vegetationCoverage: parseList(json['vegetation_coverage']),
+      skyOpenness: parseList(json['sky_openness']),
+      areaAccessibility: parseList(json['area_accessibility']),
+      visualDominance: parseList(json['visual_dominance']),
+    );
+  }
+
+  Map<String, dynamic> toJson() => {
+    'building_visibility': buildingVisibility.map((e) => e.toJson()).toList(),
+    'vegetation_coverage': vegetationCoverage.map((e) => e.toJson()).toList(),
+    'sky_openness': skyOpenness.map((e) => e.toJson()).toList(),
+    'area_accessibility': areaAccessibility.map((e) => e.toJson()).toList(),
+    'visual_dominance': visualDominance.map((e) => e.toJson()).toList(),
+  };
+}
+
+class LlmRegulatoryAssessmentModel {
+  final String? aspect;
+  final String? status;
+  final String? note;
+
+  LlmRegulatoryAssessmentModel({
+    this.aspect,
+    this.status,
+    this.note,
+  });
+
+  factory LlmRegulatoryAssessmentModel.fromJson(Map<String, dynamic> json) {
+    return LlmRegulatoryAssessmentModel(
+      aspect: json['aspect']?.toString(),
+      status: json['status']?.toString(),
+      note: json['note']?.toString(),
+    );
+  }
+
+  Map<String, dynamic> toJson() => {
+    'aspect': aspect,
+    'status': status,
+    'note': note,
+  };
+}
+
+class LlmInfographicDetailModel {
+  final String? diagnosis;
+  final String? urbanCharacter;
+  final String? heritageStatus;
+  final LlmInfographicInterventionsModel? interventions;
+  final List<LlmRegulatoryAssessmentModel> regulatoryAssessment;
+  final String? validationRecommendation;
+
+  LlmInfographicDetailModel({
+    this.diagnosis,
+    this.urbanCharacter,
+    this.heritageStatus,
+    this.interventions,
+    this.regulatoryAssessment = const [],
+    this.validationRecommendation,
+  });
+
+  factory LlmInfographicDetailModel.fromJson(Map<String, dynamic> json) {
+    return LlmInfographicDetailModel(
+      diagnosis: json['diagnosis']?.toString(),
+      urbanCharacter: json['urban_character']?.toString(),
+      heritageStatus: json['heritage_status']?.toString(),
+      interventions: json['interventions'] != null
+          ? LlmInfographicInterventionsModel.fromJson(
+              json['interventions'] as Map<String, dynamic>,
+            )
+          : null,
+      regulatoryAssessment:
+          (json['regulatory_assessment'] as List<dynamic>?)
+              ?.map(
+                (e) => LlmRegulatoryAssessmentModel.fromJson(
+                  e as Map<String, dynamic>,
+                ),
+              )
+              .toList() ??
+          [],
+      validationRecommendation: json['validation_recommendation']?.toString(),
+    );
+  }
+
+  Map<String, dynamic> toJson() => {
+    'diagnosis': diagnosis,
+    'urban_character': urbanCharacter,
+    'heritage_status': heritageStatus,
+    'interventions': interventions?.toJson(),
+    'regulatory_assessment':
+        regulatoryAssessment.map((e) => e.toJson()).toList(),
+    'validation_recommendation': validationRecommendation,
+  };
+}
+
+class LlmInfographicResponseModel {
+  final String? generatedImageUrl;
+  final String? infographicUrl;
+  final LlmInfographicDetailModel? infographic;
+  final String? rawImageUrl;
+  final String? model;
+  final int? llmElapsedMs;
+  final bool? parseOk;
+
+  LlmInfographicResponseModel({
+    this.generatedImageUrl,
+    this.infographicUrl,
+    this.infographic,
+    this.rawImageUrl,
+    this.model,
+    this.llmElapsedMs,
+    this.parseOk,
+  });
+
+  factory LlmInfographicResponseModel.fromJson(Map<String, dynamic> json) {
+    return LlmInfographicResponseModel(
+      generatedImageUrl: json['generated_image_url']?.toString(),
+      infographicUrl: json['infographic_url']?.toString(),
+      infographic: json['infographic'] != null
+          ? LlmInfographicDetailModel.fromJson(
+              json['infographic'] as Map<String, dynamic>,
+            )
+          : null,
+      rawImageUrl: json['raw_image_url']?.toString(),
+      model: json['model']?.toString(),
+      llmElapsedMs: (json['llm_elapsed_ms'] as num?)?.toInt(),
+      parseOk: json['parse_ok'] as bool?,
+    );
+  }
+
+  Map<String, dynamic> toJson() => {
+    'generated_image_url': generatedImageUrl,
+    'infographic_url': infographicUrl,
+    'infographic': infographic?.toJson(),
+    'raw_image_url': rawImageUrl,
+    'model': model,
+    'llm_elapsed_ms': llmElapsedMs,
+    'parse_ok': parseOk,
+  };
+}
+
 class PredictionModel {
   final String id;
   final String photoId;
@@ -724,6 +928,7 @@ class PredictionModel {
   final String? r2Reference;
   final String createdAt;
   final LlmGenerateResponseModel? llmGenerateResponse;
+  final LlmInfographicResponseModel? llmInfographicResponse;
 
   PredictionModel({
     required this.id,
@@ -739,6 +944,7 @@ class PredictionModel {
     this.r2Reference,
     required this.createdAt,
     this.llmGenerateResponse,
+    this.llmInfographicResponse,
   });
 
   factory PredictionModel.fromJson(Map<String, dynamic> json) {
@@ -760,6 +966,11 @@ class PredictionModel {
               json['llm_generate_response'] as Map<String, dynamic>,
             )
           : null,
+      llmInfographicResponse: json['llm_infographic_response'] != null
+          ? LlmInfographicResponseModel.fromJson(
+              json['llm_infographic_response'] as Map<String, dynamic>,
+            )
+          : null,
     );
   }
 
@@ -777,6 +988,7 @@ class PredictionModel {
     'r2_reference': r2Reference,
     'created_at': createdAt,
     'llm_generate_response': llmGenerateResponse?.toJson(),
+    'llm_infographic_response': llmInfographicResponse?.toJson(),
   };
 }
 

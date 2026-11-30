@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:uvip/models/segmentation_result_model.dart';
 
@@ -305,6 +306,26 @@ void main() {
       final toJson = model.toJson();
       expect(toJson['id'], model.id);
       expect(toJson['prediction']['uvi_score'], 0.69);
+    });
+
+    test('Parses result_response.json with llm_infographic_response correctly', () {
+      final file = File('lib/screens/result/result_response.json');
+      final Map<String, dynamic> json = jsonDecode(file.readAsStringSync());
+      final model = SegmentationResultModel.fromJson(json);
+
+      expect(model.id, '250cf0e0-d557-4346-85d8-f92a30469d28');
+      expect(model.prediction, isNotNull);
+      final info = model.prediction!.llmInfographicResponse;
+      expect(info, isNotNull);
+      expect(info!.infographicUrl, startsWith('/uploads/infographics/'));
+      expect(info.infographic, isNotNull);
+      expect(info.infographic!.urbanCharacter, 'Other');
+      expect(info.infographic!.interventions, isNotNull);
+      expect(info.infographic!.interventions!.buildingVisibility.length, 2);
+      expect(info.infographic!.regulatoryAssessment.length, 6);
+
+      final toJson = model.toJson();
+      expect(toJson['prediction']['llm_infographic_response']['infographic_url'], info.infographicUrl);
     });
   });
 }
