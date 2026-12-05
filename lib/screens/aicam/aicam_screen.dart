@@ -507,6 +507,53 @@ class _AiCamScreenState extends State<AiCamScreen> with WidgetsBindingObserver {
     super.dispose();
   }
 
+  void _showTutorialPopup() {
+    showDialog(
+      context: context,
+      builder: (dialogContext) => Dialog(
+        backgroundColor: Colors.transparent,
+        insetPadding: const EdgeInsets.all(16),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(16),
+          child: Container(
+            color: Colors.black,
+            child: Stack(
+              children: [
+                InteractiveViewer(
+                  minScale: 1.0,
+                  maxScale: 4.0,
+                  child: Image.asset(
+                    'assets/tutorial.jpeg',
+                    fit: BoxFit.contain,
+                  ),
+                ),
+                Positioned(
+                  top: 8,
+                  right: 8,
+                  child: GestureDetector(
+                    onTap: () => Navigator.pop(dialogContext),
+                    child: Container(
+                      padding: const EdgeInsets.all(6),
+                      decoration: BoxDecoration(
+                        color: Colors.black.withValues(alpha: 0.65),
+                        shape: BoxShape.circle,
+                      ),
+                      child: const Icon(
+                        Icons.close_rounded,
+                        color: Colors.white,
+                        size: 22,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -626,7 +673,14 @@ class _AiCamScreenState extends State<AiCamScreen> with WidgetsBindingObserver {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      const SizedBox(),
+                      IconButton(
+                        icon: const Icon(
+                          Icons.info_outline_rounded,
+                          color: Colors.white,
+                          size: 28,
+                        ),
+                        onPressed: _showTutorialPopup,
+                      ),
                       const Text(
                         'AI Cam',
                         style: TextStyle(
