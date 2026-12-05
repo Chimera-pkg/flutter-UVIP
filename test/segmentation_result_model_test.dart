@@ -327,5 +327,45 @@ void main() {
       final toJson = model.toJson();
       expect(toJson['prediction']['llm_infographic_response']['infographic_url'], info.infographicUrl);
     });
+
+    test('Parses and serializes llm_generate_feedback correctly', () {
+      final json = {
+        'id': 'pred-1',
+        'photo_id': 'photo-1',
+        'segmentation_id': 'seg-1',
+        'created_at': '2026-12-05T09:00:00Z',
+        'llm_generate_feedback': {
+          'prediction_id': '738869b2-3249-4c61-b398-f863f574013e',
+          'user_reaction': null,
+          'likes_count': 0,
+          'dislikes_count': 0,
+        },
+      };
+
+      final prediction = PredictionModel.fromJson(json);
+      expect(prediction.llmGenerateFeedback, isNotNull);
+      expect(
+        prediction.llmGenerateFeedback!.predictionId,
+        '738869b2-3249-4c61-b398-f863f574013e',
+      );
+      expect(prediction.llmGenerateFeedback!.userReaction, isNull);
+      expect(prediction.llmGenerateFeedback!.likesCount, 0);
+      expect(prediction.llmGenerateFeedback!.dislikesCount, 0);
+
+      final updated = prediction.copyWith(
+        llmGenerateFeedback: LlmGenerateFeedbackModel.fromJson({
+          'prediction_id': '738869b2-3249-4c61-b398-f863f574013e',
+          'user_reaction': 'like',
+          'likes_count': 1,
+          'dislikes_count': 0,
+        }),
+      );
+      expect(updated.llmGenerateFeedback!.userReaction, 'like');
+      expect(updated.llmGenerateFeedback!.likesCount, 1);
+      expect(
+        updated.toJson()['llm_generate_feedback']['user_reaction'],
+        'like',
+      );
+    });
   });
 }

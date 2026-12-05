@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:uvip/models/segmentation_result_model.dart';
 import 'package:uvip/models/video_segmentation_result_model.dart';
@@ -23,6 +24,9 @@ class ResultProvider with ChangeNotifier {
 
   bool _isLoading = false;
   bool get isLoading => _isLoading;
+
+  bool _isSubmittingFeedback = false;
+  bool get isSubmittingFeedback => _isSubmittingFeedback;
 
   String? _errorMessage;
   String? get errorMessage => _errorMessage;
@@ -79,6 +83,81 @@ class ResultProvider with ChangeNotifier {
       _errorMessage = 'Terjadi kesalahan: $e';
     } finally {
       _isLoading = false;
+      notifyListeners();
+    }
+  }
+
+  Future<String?> submitFeedback(String reaction) async {
+    final prediction = currentPrediction;
+    final feedback = prediction?.llmGenerateFeedback;
+    final String predictionId =
+        (feedback?.predictionId != null && feedback!.predictionId!.isNotEmpty)
+        ? feedback.predictionId!
+        : (prediction?.id ?? '');
+
+    if (predictionId.isEmpty || _isSubmittingFeedback) {
+      return null;
+    }
+
+    final String normalizedReaction = reaction.toLowerCase();
+    final String? currentReaction = feedback?.userReaction?.toLowerCase();
+    if (currentReaction == normalizedReaction) {
+      return null;
+    }
+
+    _isSubmittingFeedback = true;
+    notifyListeners();
+
+    try {
+      final response = await _resultService.submitGeneratedImageFeedback(
+        predictionId: predictionId,
+        reaction: normalizedReaction,
+      );
+
+      if ((response.statusCode == 200 || response.statusCode == 201) &&
+          response.data is Map) {
+        final rawMap = Map<String, dynamic>.from(response.data as Map);
+        final Map<String, dynamic> feedbackJson =
+            rawMap['llm_generate_feedback'] is Map
+            ? Map<String, dynamic>.from(rawMap['llm_generate_feedback'] as Map)
+            : (rawMap['data'] is Map &&
+                      !(rawMap.containsKey('likes_count') ||
+                          rawMap.containsKey('user_reaction'))
+                  ? Map<String, dynamic>.from(rawMap['data'] as Map)
+                  : rawMap);
+
+        final updatedFeedback = LlmGenerateFeedbackModel.fromJson(feedbackJson);
+        final updatedPrediction = prediction?.copyWith(
+          llmGenerateFeedback: updatedFeedback,
+        );
+
+        if (_segmentationResult != null && updatedPrediction != null) {
+          _segmentationResult = _segmentationResult!.copyWith(
+            prediction: updatedPrediction,
+          );
+        }
+        if (_videoSegmentationResult != null && updatedPrediction != null) {
+          _videoSegmentationResult = _videoSegmentationResult!.copyWith(
+            prediction: updatedPrediction,
+            segmentation: _videoSegmentationResult!.segmentation?.copyWith(
+              prediction: updatedPrediction,
+            ),
+          );
+        }
+        return null;
+      }
+
+      return 'Gagal mengirim penilaian (${response.statusCode}).';
+    } on DioException catch (e) {
+      final data = e.response?.data;
+      if (data is Map && data['detail'] != null) {
+        return data['detail'].toString();
+      }
+      return 'Gagal mengirim penilaian.';
+    } catch (e) {
+      return 'Terjadi kesalahan: $e';
+    } finally {
+      _isSubmittingFeedback = false;
       notifyListeners();
     }
   }

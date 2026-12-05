@@ -70,10 +70,7 @@ class LlmGenerateTargetModel {
   final LlmGenerateTargetPerceptionModel? perceptionPrediction;
   final LlmGenerateTargetSegmentationModel? segmentationResults;
 
-  LlmGenerateTargetModel({
-    this.perceptionPrediction,
-    this.segmentationResults,
-  });
+  LlmGenerateTargetModel({this.perceptionPrediction, this.segmentationResults});
 
   factory LlmGenerateTargetModel.fromJson(Map<String, dynamic> json) {
     return LlmGenerateTargetModel(
@@ -125,8 +122,7 @@ class LlmIndicesModel {
       groundAccessibilityIndex: json['ground_accessibility_index'] as num?,
       humanActivityIndex: json['human_activity_index'] as num?,
       vehicleIntensityIndex: json['vehicle_intensity_index'] as num?,
-      trafficInfrastructureIndex:
-          json['traffic_infrastructure_index'] as num?,
+      trafficInfrastructureIndex: json['traffic_infrastructure_index'] as num?,
       heritageDominanceIndex: json['heritage_dominance_index'] as num?,
     );
   }
@@ -600,11 +596,7 @@ class LlmAdviceChoiceMessageModel {
   final String? content;
   final String? reasoningContent;
 
-  LlmAdviceChoiceMessageModel({
-    this.role,
-    this.content,
-    this.reasoningContent,
-  });
+  LlmAdviceChoiceMessageModel({this.role, this.content, this.reasoningContent});
 
   factory LlmAdviceChoiceMessageModel.fromJson(Map<String, dynamic> json) {
     return LlmAdviceChoiceMessageModel(
@@ -682,8 +674,7 @@ class LlmAdviceResponseModel {
       choices:
           (json['choices'] as List<dynamic>?)
               ?.map(
-                (e) =>
-                    LlmAdviceChoiceModel.fromJson(e as Map<String, dynamic>),
+                (e) => LlmAdviceChoiceModel.fromJson(e as Map<String, dynamic>),
               )
               .toList() ??
           [],
@@ -764,9 +755,8 @@ class LlmInfographicInterventionsModel {
       if (list is List) {
         return list
             .map(
-              (e) => LlmInterventionItemModel.fromJson(
-                e as Map<String, dynamic>,
-              ),
+              (e) =>
+                  LlmInterventionItemModel.fromJson(e as Map<String, dynamic>),
             )
             .toList();
       }
@@ -796,11 +786,7 @@ class LlmRegulatoryAssessmentModel {
   final String? status;
   final String? note;
 
-  LlmRegulatoryAssessmentModel({
-    this.aspect,
-    this.status,
-    this.note,
-  });
+  LlmRegulatoryAssessmentModel({this.aspect, this.status, this.note});
 
   factory LlmRegulatoryAssessmentModel.fromJson(Map<String, dynamic> json) {
     return LlmRegulatoryAssessmentModel(
@@ -862,8 +848,9 @@ class LlmInfographicDetailModel {
     'urban_character': urbanCharacter,
     'heritage_status': heritageStatus,
     'interventions': interventions?.toJson(),
-    'regulatory_assessment':
-        regulatoryAssessment.map((e) => e.toJson()).toList(),
+    'regulatory_assessment': regulatoryAssessment
+        .map((e) => e.toJson())
+        .toList(),
     'validation_recommendation': validationRecommendation,
   };
 }
@@ -871,6 +858,7 @@ class LlmInfographicDetailModel {
 class LlmInfographicResponseModel {
   final String? generatedImageUrl;
   final String? infographicUrl;
+  final String? infographicPortraitUrl;
   final LlmInfographicDetailModel? infographic;
   final String? rawImageUrl;
   final String? model;
@@ -881,6 +869,7 @@ class LlmInfographicResponseModel {
     this.generatedImageUrl,
     this.infographicUrl,
     this.infographic,
+    this.infographicPortraitUrl,
     this.rawImageUrl,
     this.model,
     this.llmElapsedMs,
@@ -891,6 +880,7 @@ class LlmInfographicResponseModel {
     return LlmInfographicResponseModel(
       generatedImageUrl: json['generated_image_url']?.toString(),
       infographicUrl: json['infographic_url']?.toString(),
+      infographicPortraitUrl: json['infographic_portrait_url']?.toString(),
       infographic: json['infographic'] != null
           ? LlmInfographicDetailModel.fromJson(
               json['infographic'] as Map<String, dynamic>,
@@ -906,11 +896,42 @@ class LlmInfographicResponseModel {
   Map<String, dynamic> toJson() => {
     'generated_image_url': generatedImageUrl,
     'infographic_url': infographicUrl,
+    'infographic_portrait_url': infographicPortraitUrl,
     'infographic': infographic?.toJson(),
     'raw_image_url': rawImageUrl,
     'model': model,
     'llm_elapsed_ms': llmElapsedMs,
     'parse_ok': parseOk,
+  };
+}
+
+class LlmGenerateFeedbackModel {
+  final String? predictionId;
+  final String? userReaction;
+  final int likesCount;
+  final int dislikesCount;
+
+  LlmGenerateFeedbackModel({
+    this.predictionId,
+    this.userReaction,
+    this.likesCount = 0,
+    this.dislikesCount = 0,
+  });
+
+  factory LlmGenerateFeedbackModel.fromJson(Map<String, dynamic> json) {
+    return LlmGenerateFeedbackModel(
+      predictionId: json['prediction_id']?.toString(),
+      userReaction: json['user_reaction']?.toString(),
+      likesCount: (json['likes_count'] as num?)?.toInt() ?? 0,
+      dislikesCount: (json['dislikes_count'] as num?)?.toInt() ?? 0,
+    );
+  }
+
+  Map<String, dynamic> toJson() => {
+    'prediction_id': predictionId,
+    'user_reaction': userReaction,
+    'likes_count': likesCount,
+    'dislikes_count': dislikesCount,
   };
 }
 
@@ -929,6 +950,7 @@ class PredictionModel {
   final String createdAt;
   final LlmGenerateResponseModel? llmGenerateResponse;
   final LlmInfographicResponseModel? llmInfographicResponse;
+  final LlmGenerateFeedbackModel? llmGenerateFeedback;
 
   PredictionModel({
     required this.id,
@@ -945,7 +967,28 @@ class PredictionModel {
     required this.createdAt,
     this.llmGenerateResponse,
     this.llmInfographicResponse,
+    this.llmGenerateFeedback,
   });
+
+  PredictionModel copyWith({LlmGenerateFeedbackModel? llmGenerateFeedback}) {
+    return PredictionModel(
+      id: id,
+      photoId: photoId,
+      segmentationId: segmentationId,
+      modelVersion: modelVersion,
+      beautyScore: beautyScore,
+      safetyScore: safetyScore,
+      comfortScore: comfortScore,
+      uviScore: uviScore,
+      gviScore: gviScore,
+      inferenceTimeMs: inferenceTimeMs,
+      r2Reference: r2Reference,
+      createdAt: createdAt,
+      llmGenerateResponse: llmGenerateResponse,
+      llmInfographicResponse: llmInfographicResponse,
+      llmGenerateFeedback: llmGenerateFeedback ?? this.llmGenerateFeedback,
+    );
+  }
 
   factory PredictionModel.fromJson(Map<String, dynamic> json) {
     return PredictionModel(
@@ -971,6 +1014,11 @@ class PredictionModel {
               json['llm_infographic_response'] as Map<String, dynamic>,
             )
           : null,
+      llmGenerateFeedback: json['llm_generate_feedback'] is Map
+          ? LlmGenerateFeedbackModel.fromJson(
+              Map<String, dynamic>.from(json['llm_generate_feedback'] as Map),
+            )
+          : null,
     );
   }
 
@@ -989,6 +1037,7 @@ class PredictionModel {
     'created_at': createdAt,
     'llm_generate_response': llmGenerateResponse?.toJson(),
     'llm_infographic_response': llmInfographicResponse?.toJson(),
+    'llm_generate_feedback': llmGenerateFeedback?.toJson(),
   };
 }
 
@@ -1058,6 +1107,42 @@ class SegmentationResultModel {
     this.project,
     this.llmAdviceResponse,
   });
+
+  SegmentationResultModel copyWith({PredictionModel? prediction}) {
+    return SegmentationResultModel(
+      id: id,
+      photoId: photoId,
+      modelName: modelName,
+      streetName: streetName,
+      latitude: latitude,
+      longitude: longitude,
+      vegetationPct: vegetationPct,
+      buildingPct: buildingPct,
+      roadPct: roadPct,
+      sidewalkPct: sidewalkPct,
+      skyPct: skyPct,
+      signagePct: signagePct,
+      vehiclePct: vehiclePct,
+      pedestrianPct: pedestrianPct,
+      streetFurniturePct: streetFurniturePct,
+      trafficSignPct: trafficSignPct,
+      other: other,
+      greenCoveragePct: greenCoveragePct,
+      buildingCoveragePct: buildingCoveragePct,
+      skyVisibilityPct: skyVisibilityPct,
+      walkabilityRatio: walkabilityRatio,
+      visualClutterIndex: visualClutterIndex,
+      maskFilePath: maskFilePath,
+      segmentationUrl: segmentationUrl,
+      privacyMaskedUrl: privacyMaskedUrl,
+      segmentationOverlayUrl: segmentationOverlayUrl,
+      inferenceTimeMs: inferenceTimeMs,
+      createdAt: createdAt,
+      prediction: prediction ?? this.prediction,
+      project: project,
+      llmAdviceResponse: llmAdviceResponse,
+    );
+  }
 
   factory SegmentationResultModel.fromJson(Map<String, dynamic> json) {
     return SegmentationResultModel(

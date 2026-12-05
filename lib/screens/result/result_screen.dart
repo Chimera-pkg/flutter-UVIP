@@ -1235,6 +1235,69 @@ class _ResultScreenState extends State<ResultScreen> {
     );
   }
 
+  Future<void> _handleFeedbackTap(
+    ResultProvider provider,
+    String reaction,
+  ) async {
+    final error = await provider.submitFeedback(reaction);
+    if (error != null && mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(error), backgroundColor: Colors.redAccent),
+      );
+    }
+  }
+
+  Widget _buildFeedbackButton({
+    required IconData icon,
+    required int count,
+    required bool isSelected,
+    required bool isLike,
+    required bool enabled,
+    required VoidCallback onTap,
+  }) {
+    final Color activeColor = isLike
+        ? AppTheme.primaryColor
+        : const Color(0xFFEF4444);
+    final Color bgColor = isSelected
+        ? activeColor.withValues(alpha: 0.12)
+        : Colors.white;
+    final Color borderColor = isSelected ? activeColor : Colors.grey.shade300;
+    final Color contentColor = isSelected
+        ? activeColor
+        : const Color(0xFF475569);
+
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: enabled ? onTap : null,
+        borderRadius: BorderRadius.circular(20),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+          decoration: BoxDecoration(
+            color: bgColor,
+            borderRadius: BorderRadius.circular(20),
+            border: Border.all(color: borderColor),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(icon, size: 16, color: contentColor),
+              const SizedBox(width: 6),
+              Text(
+                count.toString(),
+                style: TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.bold,
+                  color: contentColor,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
   Widget _buildRekomendasiAiSection(
     BuildContext context,
     ResultProvider provider,
@@ -1265,9 +1328,20 @@ class _ResultScreenState extends State<ResultScreen> {
 
     // Infographic URL taken from prediction->llm_infographic_response->infographic_url
     final String? rawInfographicPath =
-        provider.currentPrediction?.llmInfographicResponse?.infographicUrl ??
-        widget.photo?.prediction?.llmInfographicResponse?.infographicUrl ??
-        widget.video?.prediction?.llmInfographicResponse?.infographicUrl;
+        provider
+            .currentPrediction
+            ?.llmInfographicResponse
+            ?.infographicPortraitUrl ??
+        widget
+            .photo
+            ?.prediction
+            ?.llmInfographicResponse
+            ?.infographicPortraitUrl ??
+        widget
+            .video
+            ?.prediction
+            ?.llmInfographicResponse
+            ?.infographicPortraitUrl;
     String fullInfographicUrl = '';
     if (rawInfographicPath != null && rawInfographicPath.isNotEmpty) {
       if (rawInfographicPath.startsWith('http')) {
@@ -1369,6 +1443,26 @@ class _ResultScreenState extends State<ResultScreen> {
 
     final String uviDisplayOld = _formatComparisonUvi(rawScoreOld);
     final String uviDisplayNew = _formatComparisonUvi(rawScoreNew);
+
+    final feedback =
+        provider.currentPrediction?.llmGenerateFeedback ??
+        widget.photo?.prediction?.llmGenerateFeedback ??
+        widget.video?.prediction?.llmGenerateFeedback;
+    final String? feedbackPredictionId =
+        (feedback?.predictionId != null && feedback!.predictionId!.isNotEmpty)
+        ? feedback.predictionId
+        : provider.currentPrediction?.id;
+    final bool hasPredictionId =
+        feedbackPredictionId != null && feedbackPredictionId.isNotEmpty;
+    final String? userReaction = feedback?.userReaction?.toLowerCase();
+    final int likesCount = feedback?.likesCount ?? 0;
+    final int dislikesCount = feedback?.dislikesCount ?? 0;
+    final bool isLiked = userReaction == 'like';
+    final bool isDisliked = userReaction == 'dislike';
+    final bool canLike =
+        !provider.isSubmittingFeedback && hasPredictionId && !isLiked;
+    final bool canDislike =
+        !provider.isSubmittingFeedback && hasPredictionId && !isDisliked;
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 24.0),
@@ -1835,6 +1929,63 @@ class _ResultScreenState extends State<ResultScreen> {
                   'Simulasi perbaikan koridor jalan dengan penambahan pohon peneduh dan pelebaran trotoar ramah pejalan kaki.',
                   style: TextStyle(color: Colors.black54, fontSize: 10),
                   textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 12),
+
+                // Like & Dislike Rating Row for AI Photo
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 10,
+                  ),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFF8FAFC),
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(color: Colors.grey.shade200),
+                  ),
+                  child: Row(
+                    children: [
+                      const Expanded(
+                        child: Text(
+                          'Penilaian visualisasi AI',
+                          style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w600,
+                            color: Color(0xFF475569),
+                          ),
+                        ),
+                      ),
+                      if (provider.isSubmittingFeedback) ...[
+                        const SizedBox(
+                          width: 14,
+                          height: 14,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        ),
+                        const SizedBox(width: 10),
+                      ],
+                      _buildFeedbackButton(
+                        icon: isLiked
+                            ? Icons.thumb_up_alt_rounded
+                            : Icons.thumb_up_off_alt_rounded,
+                        count: likesCount,
+                        isSelected: isLiked,
+                        isLike: true,
+                        enabled: canLike,
+                        onTap: () => _handleFeedbackTap(provider, 'like'),
+                      ),
+                      const SizedBox(width: 8),
+                      _buildFeedbackButton(
+                        icon: isDisliked
+                            ? Icons.thumb_down_alt_rounded
+                            : Icons.thumb_down_off_alt_rounded,
+                        count: dislikesCount,
+                        isSelected: isDisliked,
+                        isLike: false,
+                        enabled: canDislike,
+                        onTap: () => _handleFeedbackTap(provider, 'dislike'),
+                      ),
+                    ],
+                  ),
                 ),
 
                 // Infographic section

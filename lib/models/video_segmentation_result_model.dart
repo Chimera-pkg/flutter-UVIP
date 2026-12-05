@@ -34,6 +34,28 @@ class VideoSegmentationResultModel {
     this.project,
   });
 
+  VideoSegmentationResultModel copyWith({
+    SegmentationResultModel? segmentation,
+    PredictionModel? prediction,
+  }) {
+    return VideoSegmentationResultModel(
+      id: id,
+      photoId: photoId,
+      videoUrl: videoUrl,
+      fps: fps,
+      frameCount: frameCount,
+      width: width,
+      height: height,
+      durationSeconds: durationSeconds,
+      framesProcessed: framesProcessed,
+      processingTimeMs: processingTimeMs,
+      createdAt: createdAt,
+      segmentation: segmentation ?? this.segmentation,
+      prediction: prediction ?? this.prediction,
+      project: project,
+    );
+  }
+
   factory VideoSegmentationResultModel.fromJson(Map<String, dynamic> json) {
     return VideoSegmentationResultModel(
       id: json['id'] ?? '',

@@ -25,4 +25,28 @@ class ResultService {
       rethrow;
     }
   }
+
+  Future<Response> submitGeneratedImageFeedback({
+    required String predictionId,
+    required String reaction,
+  }) async {
+    try {
+      try {
+        return await _dio.post(
+          '/generated-image-feedbacks/$predictionId',
+          data: {'reaction': reaction},
+        );
+      } on DioException catch (e) {
+        if (e.response?.statusCode == 405) {
+          return await _dio.put(
+            '/generated-image-feedbacks/$predictionId',
+            data: {'reaction': reaction},
+          );
+        }
+        rethrow;
+      }
+    } catch (e) {
+      rethrow;
+    }
+  }
 }
