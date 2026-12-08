@@ -141,7 +141,7 @@ class ProjectCard extends StatelessWidget {
     if (url != null && url.isNotEmpty) {
       String fullUrl = url.replaceAll('\\', '/');
       if (!fullUrl.startsWith('http')) {
-        const baseUrl = 'http://80.241.214.39';
+        const baseUrl = 'https://urbanlens.id/api';
         fullUrl =
             '$baseUrl/${fullUrl.startsWith('/') ? fullUrl.substring(1) : fullUrl}';
       }

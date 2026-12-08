@@ -747,7 +747,7 @@ class _UploadScreenState extends State<UploadScreen> {
   String _resolveUrl(String path) {
     String fullUrl = path.replaceAll('\\', '/');
     if (!fullUrl.startsWith('http')) {
-      const baseUrl = 'http://80.241.214.39';
+      const baseUrl = 'https://urbanlens.id/api';
       fullUrl =
           '$baseUrl/${fullUrl.startsWith('/') ? fullUrl.substring(1) : fullUrl}';
     }

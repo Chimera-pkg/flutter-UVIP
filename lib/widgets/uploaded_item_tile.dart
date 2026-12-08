@@ -74,8 +74,8 @@ class UploadedItemTile extends StatelessWidget {
     // Handle relative paths and backslashes
     String? fullImageUrl = imageUrl?.replaceAll('\\', '/');
     if (fullImageUrl != null && !fullImageUrl.startsWith('http')) {
-      // Assuming base URL is http://103.92.214.110:8001
-      const baseUrl = 'http://80.241.214.39';
+      // Assuming base URL is https://urbanlens.id/api
+      const baseUrl = 'https://urbanlens.id/api';
       fullImageUrl =
           '$baseUrl/${fullImageUrl.startsWith('/') ? fullImageUrl.substring(1) : fullImageUrl}';
     }
@@ -152,12 +152,21 @@ class UploadedItemTile extends StatelessWidget {
                       context,
                     ).textTheme.bodySmall?.copyWith(fontSize: 12),
                   ),
-                  if (processingStatus != null && processingStatus!.isNotEmpty) ...[
+                  if (processingStatus != null &&
+                      processingStatus!.isNotEmpty) ...[
                     const SizedBox(height: 4),
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 6,
+                        vertical: 2,
+                      ),
                       decoration: BoxDecoration(
-                        color: processingStatus == 'completed' ? Colors.green.shade100 : (processingStatus == 'failed' || processingStatus == 'error' ? Colors.red.shade100 : Colors.orange.shade100),
+                        color: processingStatus == 'completed'
+                            ? Colors.green.shade100
+                            : (processingStatus == 'failed' ||
+                                      processingStatus == 'error'
+                                  ? Colors.red.shade100
+                                  : Colors.orange.shade100),
                         borderRadius: BorderRadius.circular(4),
                       ),
                       child: Text(
@@ -165,7 +174,12 @@ class UploadedItemTile extends StatelessWidget {
                         style: TextStyle(
                           fontSize: 10,
                           fontWeight: FontWeight.bold,
-                          color: processingStatus == 'completed' ? Colors.green.shade800 : (processingStatus == 'failed' || processingStatus == 'error' ? Colors.red.shade800 : Colors.orange.shade800),
+                          color: processingStatus == 'completed'
+                              ? Colors.green.shade800
+                              : (processingStatus == 'failed' ||
+                                        processingStatus == 'error'
+                                    ? Colors.red.shade800
+                                    : Colors.orange.shade800),
                         ),
                       ),
                     ),
