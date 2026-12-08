@@ -10,7 +10,7 @@ class DioClient {
   static final Dio _dio =
       Dio(
           BaseOptions(
-            baseUrl: 'https://urbanlens.id/api',
+            baseUrl: 'https://admin.urbanlens.id/api',
             connectTimeout: const Duration(seconds: 10),
             receiveTimeout: const Duration(seconds: 10),
             headers: {'Accept': 'application/json'},

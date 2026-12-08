@@ -725,7 +725,7 @@ class _ProjectListScreenState extends State<ProjectListScreen> with RouteAware {
     if (url != null && url.isNotEmpty) {
       String fullUrl = url.replaceAll('\\', '/');
       if (!fullUrl.startsWith('http')) {
-        const baseUrl = 'https://urbanlens.id/api';
+        const baseUrl = 'https://admin.urbanlens.id/api';
         fullUrl =
             '$baseUrl/${fullUrl.startsWith('/') ? fullUrl.substring(1) : fullUrl}';
       }

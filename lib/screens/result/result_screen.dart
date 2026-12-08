@@ -134,7 +134,7 @@ class _ResultScreenState extends State<ResultScreen> {
           }
           if (originalUrl.isNotEmpty && !originalUrl.startsWith('http')) {
             final baseUrl = _isVideo
-                ? 'https://urbanlens.id/api'
+                ? 'https://admin.urbanlens.id/api'
                 : 'https://auctions-chemicals-latitude-typing.trycloudflare.com';
             originalUrl =
                 '$baseUrl/${originalUrl.startsWith('/') ? originalUrl.substring(1) : originalUrl}';
@@ -1379,7 +1379,7 @@ class _ResultScreenState extends State<ResultScreen> {
     }
     if (originalUrl.isNotEmpty && !originalUrl.startsWith('http')) {
       final baseUrl = _isVideo
-          ? 'https://urbanlens.id/api'
+          ? 'https://admin.urbanlens.id/api'
           : 'https://auctions-chemicals-latitude-typing.trycloudflare.com';
       originalUrl =
           '$baseUrl/${originalUrl.startsWith('/') ? originalUrl.substring(1) : originalUrl}';

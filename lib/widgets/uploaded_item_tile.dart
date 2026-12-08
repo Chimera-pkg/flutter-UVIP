@@ -74,8 +74,8 @@ class UploadedItemTile extends StatelessWidget {
     // Handle relative paths and backslashes
     String? fullImageUrl = imageUrl?.replaceAll('\\', '/');
     if (fullImageUrl != null && !fullImageUrl.startsWith('http')) {
-      // Assuming base URL is https://urbanlens.id/api
-      const baseUrl = 'https://urbanlens.id/api';
+      // Assuming base URL is https://admin.urbanlens.id/api
+      const baseUrl = 'https://admin.urbanlens.id/api';
       fullImageUrl =
           '$baseUrl/${fullImageUrl.startsWith('/') ? fullImageUrl.substring(1) : fullImageUrl}';
     }

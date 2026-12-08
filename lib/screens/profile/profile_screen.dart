@@ -28,7 +28,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
   String _resolveUrl(String path) {
     String fullUrl = path.replaceAll('\\', '/');
     if (!fullUrl.startsWith('http')) {
-      const baseUrl = 'https://urbanlens.id/api';
+      const baseUrl = 'https://admin.urbanlens.id/api';
       fullUrl =
           '$baseUrl/${fullUrl.startsWith('/') ? fullUrl.substring(1) : fullUrl}';
     }
