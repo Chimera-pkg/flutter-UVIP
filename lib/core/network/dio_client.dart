@@ -21,13 +21,16 @@ class DioClient {
             onRequest: (options, handler) async {
               final prefs = await SharedPreferences.getInstance();
               final token = prefs.getString('access_token');
-              if (token != null) {
+              if (token != null &&
+                  !options.headers.containsKey('Authorization')) {
                 options.headers['Authorization'] = 'Bearer $token';
               }
               return handler.next(options);
             },
             onError: (DioException e, handler) async {
-              if (e.response?.statusCode == 401) {
+              final skipRedirect =
+                  e.requestOptions.extra['skipAuthRedirect'] == true;
+              if (e.response?.statusCode == 401 && !skipRedirect) {
                 if (navigatorKey.currentContext != null) {
                   await Provider.of<AuthProvider>(
                     navigatorKey.currentContext!,

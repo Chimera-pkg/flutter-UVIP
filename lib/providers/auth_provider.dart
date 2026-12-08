@@ -143,6 +143,44 @@ class AuthProvider with ChangeNotifier {
     }
   }
 
+  Future<bool> changePassword({
+    required String email,
+    required String oldPassword,
+    required String newPassword,
+  }) async {
+    _setLoading(true);
+    _errorMessage = null;
+
+    try {
+      final response = await _authService.changePasswordWithCredentials(
+        email,
+        oldPassword,
+        newPassword,
+      );
+      _setLoading(false);
+
+      if (response.statusCode == 200 ||
+          response.statusCode == 201 ||
+          response.statusCode == 204) {
+        return true;
+      } else {
+        _errorMessage = 'Gagal mengubah password. Silakan coba lagi.';
+        return false;
+      }
+    } on DioException catch (e) {
+      _setLoading(false);
+      final data = e.response?.data;
+      _errorMessage = (data is Map ? data['detail']?.toString() : null) ??
+          e.message ??
+          'Email atau password lama tidak valid';
+      return false;
+    } catch (e) {
+      _setLoading(false);
+      _errorMessage = e.toString();
+      return false;
+    }
+  }
+
   void _setLoading(bool value) {
     _isLoading = value;
     notifyListeners();

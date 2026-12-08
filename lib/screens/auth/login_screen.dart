@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:uvip/core/theme/app_theme.dart';
 import 'package:uvip/providers/auth_provider.dart';
+import 'package:uvip/screens/auth/forgot_password_screen.dart';
 import 'package:uvip/screens/auth/register_screen.dart';
 import 'package:uvip/screens/dashboard/main_screen.dart';
 
@@ -148,7 +149,33 @@ class _LoginScreenState extends State<LoginScreen> {
                       return null;
                     },
                   ),
-                  const SizedBox(height: 32),
+                  Align(
+                    alignment: Alignment.centerRight,
+                    child: TextButton(
+                      onPressed: () async {
+                        final updatedEmail = await Navigator.push<String>(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => ForgotPasswordScreen(
+                              initialEmail: _emailController.text.trim(),
+                            ),
+                          ),
+                        );
+                        if (updatedEmail != null && updatedEmail.isNotEmpty) {
+                          _emailController.text = updatedEmail;
+                          _passwordController.clear();
+                        }
+                      },
+                      child: const Text(
+                        'Lupa Password?',
+                        style: TextStyle(
+                          color: AppTheme.secondaryColor,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 24),
                   SizedBox(
                     height: 50,
                     child: ElevatedButton(

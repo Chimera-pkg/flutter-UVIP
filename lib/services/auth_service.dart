@@ -82,4 +82,39 @@ class AuthService {
       rethrow;
     }
   }
+
+  /// Verifies [email] and [oldPassword] via login, then updates the password
+  /// using the temporary access token on `/users/me/password`.
+  Future<Response> changePasswordWithCredentials(
+    String email,
+    String oldPassword,
+    String newPassword,
+  ) async {
+    try {
+      final loginResponse = await _dio.post(
+        '/auth/login',
+        data: {'email': email, 'password': oldPassword},
+        options: Options(extra: {'skipAuthRedirect': true}),
+      );
+
+      final accessToken = loginResponse.data?['access_token'] as String?;
+      if (accessToken == null || accessToken.isEmpty) {
+        throw Exception('Gagal memverifikasi akun.');
+      }
+
+      return await _dio.patch(
+        '/users/me/password',
+        data: {
+          'old_password': oldPassword,
+          'new_password': newPassword,
+        },
+        options: Options(
+          headers: {'Authorization': 'Bearer $accessToken'},
+          extra: {'skipAuthRedirect': true},
+        ),
+      );
+    } catch (e) {
+      rethrow;
+    }
+  }
 }
