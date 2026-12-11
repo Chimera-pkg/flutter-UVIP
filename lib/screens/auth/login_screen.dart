@@ -4,6 +4,7 @@ import 'package:uvip/core/theme/app_theme.dart';
 import 'package:uvip/providers/auth_provider.dart';
 import 'package:uvip/screens/auth/forgot_password_screen.dart';
 import 'package:uvip/screens/auth/register_screen.dart';
+import 'package:uvip/widgets/common/brand_logo.dart';
 import 'package:uvip/screens/dashboard/main_screen.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -66,12 +67,11 @@ class _LoginScreenState extends State<LoginScreen> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Icon(
-                    Icons.lock_outline,
-                    size: 80,
-                    color: AppTheme.primaryColor,
+                  const Align(
+                    alignment: Alignment.center,
+                    child: BrandLogo(width: 220),
                   ),
-                  const SizedBox(height: 24),
+                  const SizedBox(height: 32),
                   Text(
                     'Welcome Back',
                     textAlign: TextAlign.center,
