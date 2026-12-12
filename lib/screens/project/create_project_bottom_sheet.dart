@@ -143,9 +143,9 @@ class _CreateProjectBottomSheetState extends State<CreateProjectBottomSheet> {
     final isEnabled = _isValid && !_isSubmitting;
 
     return Container(
-      decoration: const BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      decoration: BoxDecoration(
+        color: context.colors.surface,
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
       ),
       padding: EdgeInsets.fromLTRB(20, 20, 20, bottomInset + 24),
       child: SingleChildScrollView(
@@ -161,16 +161,16 @@ class _CreateProjectBottomSheetState extends State<CreateProjectBottomSheet> {
                 children: [
                   Text(
                     _isEditMode ? 'Edit Proyek' : 'Buat Proyek Baru',
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 20,
                       fontWeight: FontWeight.bold,
-                      color: Color(0xFF0F172A),
+                      color: context.colors.textPrimary,
                     ),
                   ),
                   IconButton(
-                    icon: const Icon(
+                    icon: Icon(
                       Icons.close,
-                      color: Color(0xFF0F172A),
+                      color: context.colors.textPrimary,
                       size: 24,
                     ),
                     padding: EdgeInsets.zero,
@@ -228,12 +228,12 @@ class _CreateProjectBottomSheetState extends State<CreateProjectBottomSheet> {
                   style: ElevatedButton.styleFrom(
                     backgroundColor: isEnabled
                         ? AppTheme.primaryColor
-                        : const Color(0xFFF1F5F9),
+                        : context.colors.surfaceAlt,
                     foregroundColor: isEnabled
                         ? Colors.white
-                        : const Color(0xFF94A3B8),
-                    disabledBackgroundColor: const Color(0xFFF1F5F9),
-                    disabledForegroundColor: const Color(0xFF94A3B8),
+                        : context.colors.textMuted,
+                    disabledBackgroundColor: context.colors.surfaceAlt,
+                    disabledForegroundColor: context.colors.textMuted,
                     elevation: 0,
                     shadowColor: Colors.transparent,
                     shape: RoundedRectangleBorder(
@@ -259,7 +259,7 @@ class _CreateProjectBottomSheetState extends State<CreateProjectBottomSheet> {
                             fontWeight: FontWeight.bold,
                             color: isEnabled
                                 ? Colors.white
-                                : const Color(0xFF94A3B8),
+                                : context.colors.textMuted,
                           ),
                         ),
                 ),
@@ -274,14 +274,14 @@ class _CreateProjectBottomSheetState extends State<CreateProjectBottomSheet> {
   Widget _buildFieldLabel({required IconData icon, required String label}) {
     return Row(
       children: [
-        Icon(icon, size: 18, color: const Color(0xFF0F172A)),
+        Icon(icon, size: 18, color: context.colors.textPrimary),
         const SizedBox(width: 8),
         Text(
           label,
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 14,
             fontWeight: FontWeight.w500,
-            color: Color(0xFF0F172A),
+            color: context.colors.textPrimary,
           ),
         ),
       ],
@@ -298,31 +298,31 @@ class _CreateProjectBottomSheetState extends State<CreateProjectBottomSheet> {
       controller: controller,
       minLines: minLines,
       maxLines: maxLines,
-      style: const TextStyle(
+      style: TextStyle(
         fontSize: 14,
-        color: Color(0xFF0F172A),
+        color: context.colors.textPrimary,
         fontWeight: FontWeight.w500,
       ),
       decoration: InputDecoration(
         hintText: hintText,
-        hintStyle: const TextStyle(
+        hintStyle: TextStyle(
           fontSize: 14,
-          color: Color(0xFF94A3B8),
+          color: context.colors.textMuted,
           fontWeight: FontWeight.normal,
         ),
         filled: true,
-        fillColor: Colors.white,
+        fillColor: context.colors.surfaceAlt,
         contentPadding: const EdgeInsets.symmetric(
           horizontal: 16,
           vertical: 14,
         ),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: Color(0xFFE2E8F0)),
+          borderSide: BorderSide(color: context.colors.borderSubtle),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: Color(0xFFE2E8F0)),
+          borderSide: BorderSide(color: context.colors.borderSubtle),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),

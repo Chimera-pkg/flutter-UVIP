@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:uvip/core/theme/app_theme.dart';
+import 'package:uvip/core/theme/auth_palette.dart';
+import 'package:uvip/widgets/common/auth_ui.dart';
 import 'package:uvip/providers/auth_provider.dart';
 
 class ForgotPasswordScreen extends StatefulWidget {
@@ -68,38 +69,50 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
     }
   }
 
-  InputDecoration _inputDecoration({
+  InputDecoration _inputDecoration(
+    AuthPalette palette, {
     required String label,
     required IconData prefixIcon,
     Widget? suffixIcon,
   }) {
+    OutlineInputBorder border(Color color, [double width = 1]) =>
+        OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: BorderSide(color: color, width: width),
+        );
+
     return InputDecoration(
       labelText: label,
-      prefixIcon: Icon(prefixIcon),
+      labelStyle: TextStyle(color: palette.fieldHint),
+      prefixIcon: Icon(prefixIcon, color: palette.fieldIcon),
       suffixIcon: suffixIcon,
-      border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12),
-      ),
-      enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12),
-        borderSide: const BorderSide(color: AppTheme.unselectedIconColor),
-      ),
+      filled: true,
+      fillColor: palette.fieldFill,
+      enabledBorder: border(palette.fieldBorder),
+      border: border(palette.fieldBorder),
+      focusedBorder: border(palette.fieldFocus, 1.5),
+      errorBorder: border(palette.error),
+      focusedErrorBorder: border(palette.error, 1.5),
+      errorStyle: TextStyle(color: palette.error, fontSize: 12),
     );
   }
 
   @override
   Widget build(BuildContext context) {
     final authProvider = Provider.of<AuthProvider>(context);
+    final palette = AuthPalette.of(context);
 
     return Scaffold(
-      backgroundColor: AppTheme.backgroundColor,
+      backgroundColor: palette.bgBottom,
       appBar: AppBar(
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
-          onPressed: () => Navigator.pop(context),
-        ),
+        backgroundColor: Colors.transparent,
+        surfaceTintColor: Colors.transparent,
+        elevation: 0,
+        iconTheme: IconThemeData(color: palette.title),
       ),
-      body: SafeArea(
+      body: AuthBackground(
+        palette: palette,
+        child: SafeArea(
         child: Center(
           child: SingleChildScrollView(
             padding: const EdgeInsets.all(24.0),
@@ -109,17 +122,17 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  const Icon(
+                  Icon(
                     Icons.lock_reset_outlined,
                     size: 80,
-                    color: AppTheme.primaryColor,
+                    color: palette.fieldFocus,
                   ),
                   const SizedBox(height: 24),
                   Text(
                     'Lupa Password',
                     textAlign: TextAlign.center,
                     style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                          color: AppTheme.primaryColor,
+                          color: palette.title,
                           fontWeight: FontWeight.bold,
                         ),
                   ),
@@ -128,14 +141,17 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                     'Masukkan email, password lama, dan password baru',
                     textAlign: TextAlign.center,
                     style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                          color: AppTheme.lightGray,
+                          color: palette.subtitle,
                         ),
                   ),
                   const SizedBox(height: 40),
                   TextFormField(
                     controller: _emailController,
                     keyboardType: TextInputType.emailAddress,
+                    style: TextStyle(color: palette.title, fontSize: 15),
+                    cursorColor: palette.fieldFocus,
                     decoration: _inputDecoration(
+                      palette,
                       label: 'Email',
                       prefixIcon: Icons.email_outlined,
                     ),
@@ -154,7 +170,10 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                   TextFormField(
                     controller: _oldPasswordController,
                     obscureText: _obscureOldPassword,
+                    style: TextStyle(color: palette.title, fontSize: 15),
+                    cursorColor: palette.fieldFocus,
                     decoration: _inputDecoration(
+                      palette,
                       label: 'Password Lama',
                       prefixIcon: Icons.lock_outline,
                       suffixIcon: IconButton(
@@ -181,7 +200,10 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                   TextFormField(
                     controller: _newPasswordController,
                     obscureText: _obscureNewPassword,
+                    style: TextStyle(color: palette.title, fontSize: 15),
+                    cursorColor: palette.fieldFocus,
                     decoration: _inputDecoration(
+                      palette,
                       label: 'Password Baru',
                       prefixIcon: Icons.lock_open_outlined,
                       suffixIcon: IconButton(
@@ -215,19 +237,22 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                     height: 50,
                     child: ElevatedButton(
                       onPressed: authProvider.isLoading ? null : _submit,
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: AppTheme.primaryColor,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                      ),
+                      style: authPrimaryButtonStyle(palette),
                       child: authProvider.isLoading
-                          ? const CircularProgressIndicator(color: Colors.white)
-                          : const Text(
+                          ? SizedBox(
+                              width: 22,
+                              height: 22,
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2.2,
+                                color: palette.ctaLabel,
+                              ),
+                            )
+                          : Text(
                               'Ubah Password',
                               style: TextStyle(
                                 fontSize: 16,
                                 fontWeight: FontWeight.bold,
+                                color: palette.ctaLabel,
                               ),
                             ),
                     ),
@@ -237,6 +262,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
             ),
           ),
         ),
+      ),
       ),
     );
   }

@@ -34,7 +34,11 @@ class _CustomMenuDivider extends PopupMenuEntry<Never> {
 class _CustomMenuDividerState extends State<_CustomMenuDivider> {
   @override
   Widget build(BuildContext context) {
-    return const Divider(height: 1, thickness: 1, color: Color(0xFFF1F5F9));
+    return Divider(
+      height: 1,
+      thickness: 1,
+      color: context.colors.borderSubtle,
+    );
   }
 }
 
@@ -43,11 +47,15 @@ class _ProjectListScreenState extends State<ProjectListScreen> with RouteAware {
   bool _isGridView = false;
   bool _isAscending = false;
 
-  void _getProjects() {
+  void _getProjects({bool refreshUploads = false}) {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) {
         final provider = Provider.of<ProjectProvider>(context, listen: false);
-        provider.fetchProjects(isRefresh: provider.projects.isNotEmpty);
+        provider.fetchProjects(
+          isRefresh: provider.projects.isNotEmpty,
+          withUploadDates: true,
+          refreshUploads: refreshUploads,
+        );
       }
     });
   }
@@ -80,12 +88,12 @@ class _ProjectListScreenState extends State<ProjectListScreen> with RouteAware {
 
   @override
   void didPush() {
-    _getProjects();
+    _getProjects(refreshUploads: true);
   }
 
   @override
   void didPopNext() {
-    _getProjects();
+    _getProjects(refreshUploads: true);
   }
 
   @override
@@ -109,7 +117,10 @@ class _ProjectListScreenState extends State<ProjectListScreen> with RouteAware {
     final result = await showCreateProjectBottomSheet(context);
     if (result != null && mounted) {
       final provider = Provider.of<ProjectProvider>(context, listen: false);
-      await provider.fetchProjects();
+      await provider.fetchProjects(
+        withUploadDates: true,
+        refreshUploads: true,
+      );
     }
   }
 
@@ -120,7 +131,10 @@ class _ProjectListScreenState extends State<ProjectListScreen> with RouteAware {
     );
     if (result != null && mounted) {
       final provider = Provider.of<ProjectProvider>(context, listen: false);
-      await provider.fetchProjects();
+      await provider.fetchProjects(
+        withUploadDates: true,
+        refreshUploads: true,
+      );
     }
   }
 
@@ -139,7 +153,7 @@ class _ProjectListScreenState extends State<ProjectListScreen> with RouteAware {
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
-            style: TextButton.styleFrom(foregroundColor: Colors.red),
+            style: TextButton.styleFrom(foregroundColor: context.colors.danger),
             child: const Text('Hapus'),
           ),
         ],
@@ -152,9 +166,9 @@ class _ProjectListScreenState extends State<ProjectListScreen> with RouteAware {
 
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Project berhasil dihapus'),
-            backgroundColor: Colors.green,
+          SnackBar(
+            content: const Text('Project berhasil dihapus'),
+            backgroundColor: context.colors.success,
           ),
         );
       }
@@ -177,7 +191,7 @@ class _ProjectListScreenState extends State<ProjectListScreen> with RouteAware {
     );
 
     if (mounted) {
-      _getProjects();
+      _getProjects(refreshUploads: true);
     }
   }
 
@@ -216,14 +230,14 @@ class _ProjectListScreenState extends State<ProjectListScreen> with RouteAware {
     final selected = await showMenu<String>(
       context: context,
       position: position,
-      color: Colors.white,
+      color: context.colors.surface,
       surfaceTintColor: Colors.transparent,
       elevation: 6,
-      shadowColor: Colors.black.withValues(alpha: 0.15),
+      shadowColor: Colors.black.withValues(alpha: 0.35),
       clipBehavior: Clip.antiAlias,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
-        side: BorderSide(color: Colors.black.withValues(alpha: 0.06), width: 1),
+        side: BorderSide(color: context.colors.borderSubtle, width: 1),
       ),
       constraints: const BoxConstraints(minWidth: 175, maxWidth: 220),
       items: [
@@ -233,17 +247,17 @@ class _ProjectListScreenState extends State<ProjectListScreen> with RouteAware {
           padding: const EdgeInsets.symmetric(horizontal: 18),
           child: Row(
             children: [
-              const Icon(
+              Icon(
                 Icons.folder_open_outlined,
-                color: Color(0xFF03182C),
+                color: context.colors.textPrimary,
                 size: 22,
               ),
               const SizedBox(width: 14),
-              const Expanded(
+              Expanded(
                 child: Text(
                   'Buka proyek',
                   style: TextStyle(
-                    color: Color(0xFF03182C),
+                    color: context.colors.textPrimary,
                     fontSize: 15,
                     fontWeight: FontWeight.w500,
                   ),
@@ -261,17 +275,17 @@ class _ProjectListScreenState extends State<ProjectListScreen> with RouteAware {
           padding: const EdgeInsets.symmetric(horizontal: 18),
           child: Row(
             children: [
-              const Icon(
+              Icon(
                 Icons.edit_outlined,
-                color: Color(0xFF03182C),
+                color: context.colors.textPrimary,
                 size: 22,
               ),
               const SizedBox(width: 14),
-              const Expanded(
+              Expanded(
                 child: Text(
                   'Edit proyek',
                   style: TextStyle(
-                    color: Color(0xFF03182C),
+                    color: context.colors.textPrimary,
                     fontSize: 15,
                     fontWeight: FontWeight.w500,
                   ),
@@ -289,17 +303,17 @@ class _ProjectListScreenState extends State<ProjectListScreen> with RouteAware {
           padding: const EdgeInsets.symmetric(horizontal: 18),
           child: Row(
             children: [
-              const Icon(
+              Icon(
                 Icons.delete_outline_rounded,
-                color: Color(0xFFE53935),
+                color: context.colors.danger,
                 size: 22,
               ),
               const SizedBox(width: 14),
-              const Expanded(
+              Expanded(
                 child: Text(
                   'Hapus proyek',
                   style: TextStyle(
-                    color: Color(0xFFE53935),
+                    color: context.colors.danger,
                     fontSize: 15,
                     fontWeight: FontWeight.w500,
                   ),
@@ -322,12 +336,23 @@ class _ProjectListScreenState extends State<ProjectListScreen> with RouteAware {
     }
   }
 
+  /// Tanggal acuan urutan: upload media terakhir, fallback ke tanggal dibuat.
+  DateTime _sortDate(ProjectModel project) {
+    final upload = DateTime.tryParse(project.lastUploadAt ?? '');
+    if (upload != null) return upload;
+    return DateTime.tryParse(project.createdAt) ?? DateTime(1970);
+  }
+
   List<ProjectModel> _getSortedProjects(List<ProjectModel> projects) {
     final list = List<ProjectModel>.from(projects);
     list.sort((a, b) {
-      final dateA = DateTime.tryParse(a.createdAt) ?? DateTime(1970);
-      final dateB = DateTime.tryParse(b.createdAt) ?? DateTime(1970);
-      return _isAscending ? dateA.compareTo(dateB) : dateB.compareTo(dateA);
+      final dateA = _sortDate(a);
+      final dateB = _sortDate(b);
+      final cmp = _isAscending
+          ? dateA.compareTo(dateB)
+          : dateB.compareTo(dateA);
+      // Tiebreaker agar urutan stabil antar refresh.
+      return cmp != 0 ? cmp : a.id.compareTo(b.id);
     });
     return list;
   }
@@ -335,16 +360,16 @@ class _ProjectListScreenState extends State<ProjectListScreen> with RouteAware {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         surfaceTintColor: Colors.transparent,
         scrolledUnderElevation: 0,
         elevation: 0,
-        title: const Text(
+        title: Text(
           'Projects',
           style: TextStyle(
-            color: Color(0xFF0F172A),
+            color: context.colors.textPrimary,
             fontSize: 18,
             fontWeight: FontWeight.bold,
           ),
@@ -359,7 +384,11 @@ class _ProjectListScreenState extends State<ProjectListScreen> with RouteAware {
 
           if (provider.errorMessage != null && provider.projects.isEmpty) {
             return RefreshIndicator(
-              onRefresh: () => provider.fetchProjects(isRefresh: true),
+              onRefresh: () => provider.fetchProjects(
+        isRefresh: true,
+        withUploadDates: true,
+        refreshUploads: true,
+      ),
               child: ListView(
                 physics: const AlwaysScrollableScrollPhysics(),
                 children: [
@@ -371,22 +400,22 @@ class _ProjectListScreenState extends State<ProjectListScreen> with RouteAware {
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            const Icon(
+                            Icon(
                               Icons.error_outline,
                               size: 64,
-                              color: Colors.red,
+                              color: context.colors.danger,
                             ),
                             const SizedBox(height: 16),
                             Text(
                               provider.errorMessage!,
                               textAlign: TextAlign.center,
-                              style: const TextStyle(color: Colors.red),
+                              style: TextStyle(color: context.colors.danger),
                             ),
                             const SizedBox(height: 16),
                             SizedBox(
                               height: 50,
                               child: ElevatedButton(
-                                onPressed: () => provider.fetchProjects(),
+                                onPressed: () => provider.fetchProjects(withUploadDates: true),
                                 style: ElevatedButton.styleFrom(
                                   backgroundColor: AppTheme.primaryColor,
                                   foregroundColor: Colors.white,
@@ -415,7 +444,11 @@ class _ProjectListScreenState extends State<ProjectListScreen> with RouteAware {
 
           if (provider.projects.isEmpty) {
             return RefreshIndicator(
-              onRefresh: () => provider.fetchProjects(isRefresh: true),
+              onRefresh: () => provider.fetchProjects(
+        isRefresh: true,
+        withUploadDates: true,
+        refreshUploads: true,
+      ),
               child: ListView(
                 physics: const AlwaysScrollableScrollPhysics(),
                 children: [
@@ -428,7 +461,7 @@ class _ProjectListScreenState extends State<ProjectListScreen> with RouteAware {
                           Icon(
                             Icons.folder_open,
                             size: 80,
-                            color: Colors.grey[400],
+                            color: context.colors.textMuted,
                           ),
                           const SizedBox(height: 16),
                           Text(
@@ -436,7 +469,7 @@ class _ProjectListScreenState extends State<ProjectListScreen> with RouteAware {
                             style: TextStyle(
                               fontSize: 18,
                               fontWeight: FontWeight.bold,
-                              color: Colors.grey[600],
+                              color: context.colors.textSecondary,
                             ),
                           ),
                           const SizedBox(height: 8),
@@ -444,7 +477,7 @@ class _ProjectListScreenState extends State<ProjectListScreen> with RouteAware {
                             'Mulai dengan membuat project baru',
                             style: TextStyle(
                               fontSize: 14,
-                              color: Colors.grey[500],
+                              color: context.colors.textMuted,
                             ),
                           ),
                         ],
@@ -459,7 +492,11 @@ class _ProjectListScreenState extends State<ProjectListScreen> with RouteAware {
           final sortedProjects = _getSortedProjects(provider.projects);
 
           return RefreshIndicator(
-            onRefresh: () => provider.fetchProjects(isRefresh: true),
+            onRefresh: () => provider.fetchProjects(
+        isRefresh: true,
+        withUploadDates: true,
+        refreshUploads: true,
+      ),
             child: Column(
               children: [
                 // Subheader: "Latest" sort indicator & Grid/List view toggle
@@ -487,27 +524,29 @@ class _ProjectListScreenState extends State<ProjectListScreen> with RouteAware {
                           child: Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              const Text(
-                                'Latest',
+                              Text(
+                                _isAscending
+                                    ? 'Terlama diunggah'
+                                    : 'Terbaru diunggah',
                                 style: TextStyle(
                                   fontSize: 14,
                                   fontWeight: FontWeight.w600,
-                                  color: Color(0xFF0F172A),
+                                  color: context.colors.textPrimary,
                                 ),
                               ),
                               const SizedBox(width: 6),
                               Container(
                                 width: 20,
                                 height: 20,
-                                decoration: const BoxDecoration(
-                                  color: Color(0xFF0F172A),
+                                decoration: BoxDecoration(
+                                  color: context.colors.textPrimary,
                                   shape: BoxShape.circle,
                                 ),
                                 child: Icon(
                                   _isAscending
-                                      ? Icons.arrow_downward_rounded
-                                      : Icons.arrow_upward_rounded,
-                                  color: Colors.white,
+                                      ? Icons.arrow_upward_rounded
+                                      : Icons.arrow_downward_rounded,
+                                  color: context.colors.surface,
                                   size: 13,
                                 ),
                               ),
@@ -521,9 +560,9 @@ class _ProjectListScreenState extends State<ProjectListScreen> with RouteAware {
                         width: 40,
                         height: 40,
                         decoration: BoxDecoration(
-                          color: const Color(0xFFF8FAFC),
+                          color: context.colors.surfaceAlt,
                           borderRadius: BorderRadius.circular(12),
-                          border: Border.all(color: const Color(0xFFE2E8F0)),
+                          border: Border.all(color: context.colors.borderSubtle),
                         ),
                         child: IconButton(
                           padding: EdgeInsets.zero,
@@ -533,7 +572,7 @@ class _ProjectListScreenState extends State<ProjectListScreen> with RouteAware {
                                 ? Icons.view_list_rounded
                                 : Icons.grid_view_outlined,
                             size: 20,
-                            color: const Color(0xFF334155),
+                            color: context.colors.textSecondary,
                           ),
                           onPressed: () {
                             setState(() {
@@ -631,8 +670,9 @@ class _ProjectListScreenState extends State<ProjectListScreen> with RouteAware {
   Widget _buildGridCard(ProjectModel project) {
     final fileCount = project.photoCount + project.videoCount;
 
+    final colors = context.colors;
     return Material(
-      color: Colors.white,
+      color: colors.surface,
       borderRadius: BorderRadius.circular(16),
       child: InkWell(
         onTap: () => _openProject(project),
@@ -640,10 +680,14 @@ class _ProjectListScreenState extends State<ProjectListScreen> with RouteAware {
         child: Container(
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: const Color(0xFFF1F5F9)),
+            border: Border.all(color: colors.borderSubtle),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withValues(alpha: 0.03),
+                color: Colors.black.withValues(
+                  alpha: Theme.of(context).brightness == Brightness.dark
+                      ? 0.4
+                      : 0.03,
+                ),
                 blurRadius: 8,
                 offset: const Offset(0, 2),
               ),
@@ -675,10 +719,10 @@ class _ProjectListScreenState extends State<ProjectListScreen> with RouteAware {
                         children: [
                           Text(
                             project.name,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 14,
                               fontWeight: FontWeight.w700,
-                              color: Color(0xFF0F172A),
+                              color: colors.textPrimary,
                             ),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
@@ -686,9 +730,9 @@ class _ProjectListScreenState extends State<ProjectListScreen> with RouteAware {
                           const SizedBox(height: 2),
                           Text(
                             '$fileCount files',
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 12,
-                              color: Color(0xFF64748B),
+                              color: colors.textSecondary,
                             ),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
@@ -700,7 +744,7 @@ class _ProjectListScreenState extends State<ProjectListScreen> with RouteAware {
                       builder: (btnContext) {
                         return IconButton(
                           icon: const Icon(Icons.more_horiz),
-                          color: const Color(0xFF334155),
+                          color: colors.textSecondary,
                           iconSize: 20,
                           splashRadius: 18,
                           padding: EdgeInsets.zero,
@@ -743,9 +787,13 @@ class _ProjectListScreenState extends State<ProjectListScreen> with RouteAware {
       'assets/empty_project.png',
       fit: BoxFit.cover,
       errorBuilder: (context, error, stackTrace) => Container(
-        color: const Color(0xFFE2E8F0),
-        child: const Center(
-          child: Icon(Icons.streetview, color: Color(0xFF64748B), size: 26),
+        color: context.colors.surfaceAlt,
+        child: Center(
+          child: Icon(
+            Icons.streetview,
+            color: context.colors.textMuted,
+            size: 26,
+          ),
         ),
       ),
     );

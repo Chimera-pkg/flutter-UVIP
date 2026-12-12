@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:uvip/core/theme/app_theme.dart';
 
 class SummaryCard extends StatelessWidget {
   final IconData icon;
@@ -51,12 +52,12 @@ class SummaryCard extends StatelessWidget {
       width: width,
       padding: const EdgeInsets.symmetric(vertical: 16.0, horizontal: 8.0),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.colors.surface,
         borderRadius: BorderRadius.circular(16.0),
-        border: Border.all(color: Colors.grey.shade200),
+        border: Border.all(color: context.colors.borderSubtle),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.02),
+            color: Colors.black.withValues(alpha: 0.35),
             blurRadius: 6,
             offset: const Offset(0, 2),
           ),

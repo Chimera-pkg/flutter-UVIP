@@ -19,9 +19,9 @@ class ShapCard extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.only(bottom: 16.0),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.colors.surface,
         borderRadius: BorderRadius.circular(16.0),
-        border: Border.all(color: Colors.grey.shade200),
+        border: Border.all(color: context.colors.borderSubtle),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -74,9 +74,9 @@ class ShapCard extends StatelessWidget {
                           children: [
                             Text(
                               factor.name,
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 12,
-                                color: Colors.black87,
+                                color: context.colors.textPrimary,
                                 fontWeight: FontWeight.w600,
                               ),
                             ),
@@ -86,7 +86,7 @@ class ShapCard extends StatelessWidget {
                               child: LinearProgressIndicator(
                                 value: progressVal,
                                 minHeight: 8,
-                                backgroundColor: Colors.grey.shade200,
+                                backgroundColor: context.colors.borderSubtle,
                                 valueColor: AlwaysStoppedAnimation<Color>(
                                   accentColor,
                                 ),

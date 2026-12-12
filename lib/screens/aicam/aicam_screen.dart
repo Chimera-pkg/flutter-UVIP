@@ -741,7 +741,7 @@ class _AiCamScreenState extends State<AiCamScreen> with WidgetsBindingObserver {
                                       ),
                                       decoration: BoxDecoration(
                                         color: _mode == CameraMode.photo
-                                            ? Colors.white
+                                            ? context.colors.surface
                                             : Colors.transparent,
                                         borderRadius: BorderRadius.circular(16),
                                       ),
@@ -749,7 +749,7 @@ class _AiCamScreenState extends State<AiCamScreen> with WidgetsBindingObserver {
                                         'FOTO',
                                         style: TextStyle(
                                           color: _mode == CameraMode.photo
-                                              ? Colors.black87
+                                              ? context.colors.textPrimary
                                               : Colors.white70,
                                           fontWeight: FontWeight.bold,
                                           fontSize: 12,
@@ -773,7 +773,7 @@ class _AiCamScreenState extends State<AiCamScreen> with WidgetsBindingObserver {
                                       ),
                                       decoration: BoxDecoration(
                                         color: _mode == CameraMode.video
-                                            ? Colors.white
+                                            ? context.colors.surface
                                             : Colors.transparent,
                                         borderRadius: BorderRadius.circular(16),
                                       ),
@@ -781,7 +781,7 @@ class _AiCamScreenState extends State<AiCamScreen> with WidgetsBindingObserver {
                                         'VIDEO',
                                         style: TextStyle(
                                           color: _mode == CameraMode.video
-                                              ? Colors.black87
+                                              ? context.colors.textPrimary
                                               : Colors.white70,
                                           fontWeight: FontWeight.bold,
                                           fontSize: 12,

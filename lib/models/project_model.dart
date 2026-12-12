@@ -5,6 +5,11 @@ class ProjectModel {
   final String description;
   final String createdAt;
   final String? lastOpenedAt;
+
+  /// Waktu upload media terakhir (foto/video) pada project ini.
+  /// Diisi dari `last_upload_at` (jika backend menyediakannya) atau hasil
+  /// agregasi endpoint media di ProjectProvider.
+  final String? lastUploadAt;
   final double? beautyScore;
   final double? safetyScore;
   final double? comfortScore;
@@ -21,6 +26,7 @@ class ProjectModel {
     required this.description,
     required this.createdAt,
     this.lastOpenedAt,
+    this.lastUploadAt,
     this.beautyScore,
     this.safetyScore,
     this.comfortScore,
@@ -64,6 +70,7 @@ class ProjectModel {
       description: json['description']?.toString() ?? '',
       createdAt: json['created_at']?.toString() ?? '',
       lastOpenedAt: json['last_opened_at']?.toString(),
+      lastUploadAt: json['last_upload_at']?.toString(),
       beautyScore: _parseDouble(json['beauty_score'] ?? json['beauty'] ?? json['Beauty']),
       safetyScore: _parseDouble(json['safety_score'] ?? json['safety'] ?? json['Safety']),
       comfortScore: _parseDouble(json['comfort_score'] ?? json['comfort'] ?? json['Comfort']),
@@ -101,6 +108,7 @@ class ProjectModel {
       'description': description,
       'created_at': createdAt,
       'last_opened_at': lastOpenedAt,
+      'last_upload_at': lastUploadAt,
       'beauty_score': beautyScore,
       'safety_score': safetyScore,
       'comfort_score': comfortScore,
@@ -126,6 +134,7 @@ class ProjectModel {
     String? description,
     String? createdAt,
     String? lastOpenedAt,
+    String? lastUploadAt,
     double? beautyScore,
     double? safetyScore,
     double? comfortScore,
@@ -142,6 +151,7 @@ class ProjectModel {
       description: description ?? this.description,
       createdAt: createdAt ?? this.createdAt,
       lastOpenedAt: lastOpenedAt ?? this.lastOpenedAt,
+      lastUploadAt: lastUploadAt ?? this.lastUploadAt,
       beautyScore: beautyScore ?? this.beautyScore,
       safetyScore: safetyScore ?? this.safetyScore,
       comfortScore: comfortScore ?? this.comfortScore,

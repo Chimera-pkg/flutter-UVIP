@@ -16,6 +16,24 @@ class ProjectService {
     }
   }
 
+  /// Halaman media (foto/video). Dipakai untuk menghitung tanggal upload
+  /// terakhir per project selama backend belum menyediakan agregatnya.
+  Future<Response> getMediaPage(
+    String path, {
+    int page = 1,
+    int size = 100,
+  }) async {
+    try {
+      final response = await _dio.get(
+        path,
+        queryParameters: {'page': page, 'size': size},
+      );
+      return response;
+    } catch (e) {
+      rethrow;
+    }
+  }
+
   Future<Response> getHomeDashboard() async {
     try {
       final response = await _dio.get('/projects/home-dashboard');

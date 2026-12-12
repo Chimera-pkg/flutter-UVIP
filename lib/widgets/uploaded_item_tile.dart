@@ -190,9 +190,9 @@ class UploadedItemTile extends StatelessWidget {
             // Trash Icon
             IconButton(
               onPressed: onDelete,
-              icon: const Icon(
+              icon: Icon(
                 Icons.delete_outline,
-                color: AppTheme.unselectedIconColor, // Gray color for trash
+                color: context.colors.textMuted,
                 size: 28,
               ),
             ),

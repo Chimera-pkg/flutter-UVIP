@@ -43,7 +43,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
     final source = await showModalBottomSheet<ImageSource>(
       context: context,
-      backgroundColor: Colors.white,
+      backgroundColor: context.colors.surface,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
@@ -256,7 +256,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppTheme.backgroundColor,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: AppBar(
         title: Text(
           'Profile',
@@ -265,7 +265,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           ).textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.bold),
         ),
         centerTitle: true,
-        backgroundColor: AppTheme.backgroundColor,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         elevation: 0,
       ),
       body: Consumer2<ProfileProvider, AuthProvider>(
@@ -296,7 +296,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     user?.role ?? 'User',
                     style: Theme.of(
                       context,
-                    ).textTheme.bodyMedium?.copyWith(color: AppTheme.lightGray),
+                    ).textTheme.bodyMedium?.copyWith(
+                      color: context.colors.textSecondary,
+                    ),
                   ),
                   const SizedBox(height: 40),
                   // List Items
@@ -378,7 +380,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     'Versi 1.0.0',
                     style: Theme.of(
                       context,
-                    ).textTheme.bodySmall?.copyWith(color: AppTheme.darkGray),
+                    ).textTheme.bodySmall?.copyWith(
+                      color: context.colors.textMuted,
+                    ),
                   ),
                   const SizedBox(height: 100), // padding for the bottom nav bar
                 ],

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:uvip/core/theme/app_theme.dart';
 import 'package:uvip/models/project_model.dart';
 
 class ProjectCard extends StatelessWidget {
@@ -18,7 +19,7 @@ class ProjectCard extends StatelessWidget {
   String _formatDate(String? dateStr) {
     if (dateStr == null || dateStr.trim().isEmpty) return '';
     try {
-      final date = DateTime.parse(dateStr);
+      final date = DateTime.parse(dateStr).toLocal();
       final day = date.day.toString().padLeft(2, '0');
       final month = date.month.toString().padLeft(2, '0');
       return '$day/$month/${date.year}';
@@ -44,9 +45,11 @@ class ProjectCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final fileCount = project.photoCount + project.videoCount;
-    final formattedDate = _formatDate(project.createdAt);
+    final uploadedAt = project.lastUploadAt;
+    final formattedDate = _formatDate(uploadedAt ?? project.createdAt);
+    final label = uploadedAt != null ? 'Diunggah' : 'Dibuat';
     final subtitleText = formattedDate.isNotEmpty
-        ? '$fileCount files ; $formattedDate'
+        ? '$fileCount files · $label $formattedDate'
         : '$fileCount files';
 
     return Material(
@@ -78,10 +81,10 @@ class ProjectCard extends StatelessWidget {
                   children: [
                     Text(
                       project.name,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.w700,
-                        color: Color(0xFF0F172A),
+                        color: context.colors.textPrimary,
                       ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -89,10 +92,10 @@ class ProjectCard extends StatelessWidget {
                     const SizedBox(height: 5),
                     Text(
                       subtitleText,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.normal,
-                        color: Color(0xFF64748B),
+                        color: context.colors.textSecondary,
                       ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -106,7 +109,7 @@ class ProjectCard extends StatelessWidget {
                 builder: (buttonContext) {
                   return IconButton(
                     icon: const Icon(Icons.more_horiz),
-                    color: const Color(0xFF334155),
+                    color: context.colors.textSecondary,
                     iconSize: 22,
                     splashRadius: 20,
                     onPressed: () {
@@ -159,9 +162,13 @@ class ProjectCard extends StatelessWidget {
       'assets/empty_project.png',
       fit: BoxFit.cover,
       errorBuilder: (context, error, stackTrace) => Container(
-        color: const Color(0xFFE2E8F0),
-        child: const Center(
-          child: Icon(Icons.streetview, color: Color(0xFF64748B), size: 26),
+        color: context.colors.surfaceAlt,
+        child: Center(
+          child: Icon(
+            Icons.streetview,
+            color: context.colors.textMuted,
+            size: 26,
+          ),
         ),
       ),
     );

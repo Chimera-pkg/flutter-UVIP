@@ -70,7 +70,8 @@ class SurveyItemTile extends StatelessWidget {
                   vertical: 4.0,
                 ),
                 decoration: BoxDecoration(
-                  color: Colors.lime.shade200, // Light yellow-green
+                  // Translucent lime tint works on both light and dark surfaces
+                  color: Colors.lime.withValues(alpha: 0.2),
                   borderRadius: BorderRadius.circular(4.0),
                 ),
                 child: Text(

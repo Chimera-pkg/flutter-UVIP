@@ -118,7 +118,7 @@ class _VideoPreviewDialogState extends State<VideoPreviewDialog> {
           ),
           child: Container(
             decoration: BoxDecoration(
-              color: Colors.black87,
+              color: context.colors.surface,
               borderRadius: BorderRadius.circular(16),
               boxShadow: [
                 BoxShadow(
@@ -139,12 +139,12 @@ class _VideoPreviewDialogState extends State<VideoPreviewDialog> {
                       horizontal: 16,
                       vertical: 12,
                     ),
-                    color: Colors.black87,
+                    color: context.colors.surfaceAlt,
                     child: Row(
                       children: [
-                        const Icon(
+                        Icon(
                           Icons.videocam_rounded,
-                          color: Colors.white70,
+                          color: context.colors.textSecondary,
                           size: 20,
                         ),
                         const SizedBox(width: 8),
@@ -153,17 +153,17 @@ class _VideoPreviewDialogState extends State<VideoPreviewDialog> {
                             widget.title ?? 'Video Preview',
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
-                              color: Colors.white,
+                            style: TextStyle(
+                              color: context.colors.textPrimary,
                               fontSize: 14,
                               fontWeight: FontWeight.bold,
                             ),
                           ),
                         ),
                         IconButton(
-                          icon: const Icon(
+                          icon: Icon(
                             Icons.close,
-                            color: Colors.white,
+                            color: context.colors.textPrimary,
                             size: 22,
                           ),
                           padding: EdgeInsets.zero,
@@ -273,7 +273,7 @@ class _VideoPreviewDialogState extends State<VideoPreviewDialog> {
   Widget _buildControlsFooter() {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-      color: Colors.black87,
+      color: context.colors.surfaceAlt,
       child: ValueListenableBuilder(
         valueListenable: _controller!,
         builder: (context, VideoPlayerValue value, child) {
@@ -290,7 +290,7 @@ class _VideoPreviewDialogState extends State<VideoPreviewDialog> {
                   value.isPlaying
                       ? Icons.pause_rounded
                       : Icons.play_arrow_rounded,
-                  color: Colors.white,
+                  color: context.colors.textPrimary,
                   size: 24,
                 ),
                 padding: EdgeInsets.zero,
@@ -302,7 +302,7 @@ class _VideoPreviewDialogState extends State<VideoPreviewDialog> {
               // Current Position Text
               Text(
                 _formatDuration(value.position),
-                style: const TextStyle(color: Colors.white70, fontSize: 12),
+                style: TextStyle(color: context.colors.textSecondary, fontSize: 12),
               ),
 
               // Scrubber Slider
@@ -314,7 +314,7 @@ class _VideoPreviewDialogState extends State<VideoPreviewDialog> {
                     ),
                     trackHeight: 3,
                     activeTrackColor: AppTheme.primaryColor,
-                    inactiveTrackColor: Colors.white24,
+                    inactiveTrackColor: context.colors.borderSubtle,
                     thumbColor: AppTheme.primaryColor,
                     overlayShape: const RoundSliderOverlayShape(
                       overlayRadius: 12,
@@ -338,7 +338,7 @@ class _VideoPreviewDialogState extends State<VideoPreviewDialog> {
               // Total Duration Text
               Text(
                 _formatDuration(value.duration),
-                style: const TextStyle(color: Colors.white70, fontSize: 12),
+                style: TextStyle(color: context.colors.textSecondary, fontSize: 12),
               ),
               const SizedBox(width: 6),
 
@@ -346,7 +346,7 @@ class _VideoPreviewDialogState extends State<VideoPreviewDialog> {
               IconButton(
                 icon: Icon(
                   _isMuted ? Icons.volume_off_rounded : Icons.volume_up_rounded,
-                  color: Colors.white70,
+                  color: context.colors.textSecondary,
                   size: 20,
                 ),
                 padding: EdgeInsets.zero,

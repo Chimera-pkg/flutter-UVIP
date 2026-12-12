@@ -72,7 +72,7 @@ class _MapAnalysisScreenState extends State<MapAnalysisScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppTheme.backgroundColor,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: AppBar(
         title: Text(
           'Peta Analisis',
@@ -81,7 +81,7 @@ class _MapAnalysisScreenState extends State<MapAnalysisScreen> {
           ).textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.bold),
         ),
         centerTitle: true,
-        backgroundColor: AppTheme.backgroundColor,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         elevation: 0,
       ),
       body: Consumer2<MapProvider, HomeProvider>(
@@ -125,11 +125,20 @@ class _MapAnalysisScreenState extends State<MapAnalysisScreen> {
                             children: [
                               TileLayer(
                                 key: ValueKey(
-                                  _isSatellite ? 'satellite' : 'streets',
+                                  _isSatellite
+                                      ? 'satellite'
+                                      : Theme.of(context).brightness ==
+                                              Brightness.dark
+                                          ? 'streets-dark'
+                                          : 'streets',
                                 ),
                                 urlTemplate: _isSatellite
                                     ? 'https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}'
-                                    : 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+                                    : Theme.of(context).brightness ==
+                                            Brightness.dark
+                                        ? 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png'
+                                        : 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+                                subdomains: const ['a', 'b', 'c', 'd'],
                                 userAgentPackageName: 'com.example.uvip',
                                 maxZoom: 19,
                               ),
@@ -167,7 +176,7 @@ class _MapAnalysisScreenState extends State<MapAnalysisScreen> {
                             left: 16,
                             child: Container(
                               decoration: BoxDecoration(
-                                color: Colors.white,
+                                color: context.colors.surface,
                                 borderRadius: BorderRadius.circular(20),
                                 boxShadow: const [
                                   BoxShadow(
@@ -216,7 +225,9 @@ class _MapAnalysisScreenState extends State<MapAnalysisScreen> {
                                   vertical: 5,
                                 ),
                                 decoration: BoxDecoration(
-                                  color: Colors.white.withValues(alpha: 0.9),
+                                  color: context.colors.surface.withValues(
+                                    alpha: 0.9,
+                                  ),
                                   borderRadius: BorderRadius.circular(20),
                                   boxShadow: const [
                                     BoxShadow(
@@ -228,8 +239,8 @@ class _MapAnalysisScreenState extends State<MapAnalysisScreen> {
                                 ),
                                 child: Row(
                                   mainAxisSize: MainAxisSize.min,
-                                  children: const [
-                                    SizedBox(
+                                  children: [
+                                    const SizedBox(
                                       width: 12,
                                       height: 12,
                                       child: CircularProgressIndicator(
@@ -237,12 +248,13 @@ class _MapAnalysisScreenState extends State<MapAnalysisScreen> {
                                         color: AppTheme.primaryColor,
                                       ),
                                     ),
-                                    SizedBox(width: 6),
+                                    const SizedBox(width: 6),
                                     Text(
                                       'Memuat titik...',
                                       style: TextStyle(
                                         fontSize: 11,
                                         fontWeight: FontWeight.w500,
+                                        color: context.colors.textPrimary,
                                       ),
                                     ),
                                   ],
@@ -358,7 +370,7 @@ class _MapAnalysisScreenState extends State<MapAnalysisScreen> {
                             child: Container(
                               padding: const EdgeInsets.all(8.0),
                               decoration: BoxDecoration(
-                                color: Colors.white,
+                                color: context.colors.surface,
                                 borderRadius: BorderRadius.circular(12.0),
                               ),
                               child: Column(
@@ -381,19 +393,19 @@ class _MapAnalysisScreenState extends State<MapAnalysisScreen> {
                                   Row(
                                     mainAxisAlignment:
                                         MainAxisAlignment.spaceBetween,
-                                    children: const [
+                                    children: [
                                       Text(
                                         'UVI Tinggi',
                                         style: TextStyle(
                                           fontSize: 10,
-                                          color: Colors.black54,
+                                          color: context.colors.textSecondary,
                                         ),
                                       ),
                                       Text(
                                         'UVI Rendah',
                                         style: TextStyle(
                                           fontSize: 10,
-                                          color: Colors.black54,
+                                          color: context.colors.textSecondary,
                                         ),
                                       ),
                                     ],
@@ -428,7 +440,9 @@ class _MapAnalysisScreenState extends State<MapAnalysisScreen> {
                           Text(
                             provider.locationName,
                             style: Theme.of(context).textTheme.bodySmall
-                                ?.copyWith(color: Colors.black54),
+                                ?.copyWith(
+                                  color: context.colors.textSecondary,
+                                ),
                           ),
                         ],
                       ),
@@ -808,7 +822,7 @@ class _MapAnalysisScreenState extends State<MapAnalysisScreen> {
                     width: 40,
                     height: 4,
                     decoration: BoxDecoration(
-                      color: Colors.grey.shade300,
+                      color: context.colors.borderSubtle,
                       borderRadius: BorderRadius.circular(2),
                     ),
                   ),
@@ -850,7 +864,7 @@ class _MapAnalysisScreenState extends State<MapAnalysisScreen> {
                                 '${loc.latitude.toStringAsFixed(6)}, ${loc.longitude.toStringAsFixed(6)}',
                             style: TextStyle(
                               fontSize: 12,
-                              color: Colors.grey.shade600,
+                              color: context.colors.textSecondary,
                             ),
                           ),
                         ],
@@ -905,9 +919,12 @@ class _MapAnalysisScreenState extends State<MapAnalysisScreen> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    const Text(
+                    Text(
                       'Koordinat:',
-                      style: TextStyle(fontSize: 13, color: Colors.grey),
+                      style: TextStyle(
+                        fontSize: 13,
+                        color: context.colors.textSecondary,
+                      ),
                     ),
                     Text(
                       '${loc.latitude.toStringAsFixed(6)}, ${loc.longitude.toStringAsFixed(6)}',
@@ -1029,7 +1046,7 @@ class _MapAnalysisScreenState extends State<MapAnalysisScreen> {
             Icon(
               icon,
               size: 15,
-              color: isSelected ? Colors.white : Colors.black87,
+              color: isSelected ? Colors.white : context.colors.textPrimary,
             ),
             const SizedBox(width: 4),
             Text(
@@ -1037,7 +1054,7 @@ class _MapAnalysisScreenState extends State<MapAnalysisScreen> {
               style: TextStyle(
                 fontSize: 12,
                 fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
-                color: isSelected ? Colors.white : Colors.black87,
+                color: isSelected ? Colors.white : context.colors.textPrimary,
               ),
             ),
           ],
@@ -1050,13 +1067,16 @@ class _MapAnalysisScreenState extends State<MapAnalysisScreen> {
     return Container(
       padding: const EdgeInsets.all(8.0),
       decoration: BoxDecoration(
-        color: isActive ? AppTheme.primaryColor : Colors.white,
+        color: isActive ? AppTheme.primaryColor : context.colors.surface,
         borderRadius: BorderRadius.circular(8.0),
         boxShadow: const [
           BoxShadow(color: Colors.black12, blurRadius: 4, offset: Offset(0, 2)),
         ],
       ),
-      child: Icon(icon, color: isActive ? Colors.white : Colors.black87),
+      child: Icon(
+        icon,
+        color: isActive ? Colors.white : context.colors.textPrimary,
+      ),
     );
   }
 }

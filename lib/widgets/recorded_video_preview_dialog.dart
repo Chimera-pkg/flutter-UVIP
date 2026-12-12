@@ -153,7 +153,7 @@ class _RecordedVideoPreviewDialogState
             ),
             child: Container(
               decoration: BoxDecoration(
-                color: const Color(0xFF1E1E1E),
+                color: context.colors.surface,
                 borderRadius: BorderRadius.circular(16),
                 boxShadow: [
                   BoxShadow(
@@ -174,20 +174,20 @@ class _RecordedVideoPreviewDialogState
                         horizontal: 16,
                         vertical: 12,
                       ),
-                      color: Colors.black87,
+                      color: context.colors.surfaceAlt,
                       child: Row(
                         children: [
-                          const Icon(
+                          Icon(
                             Icons.videocam_rounded,
-                            color: Colors.white,
+                            color: context.colors.textPrimary,
                             size: 20,
                           ),
                           const SizedBox(width: 8),
-                          const Expanded(
+                          Expanded(
                             child: Text(
                               'Hasil Rekaman Video',
                               style: TextStyle(
-                                color: Colors.white,
+                                color: context.colors.textPrimary,
                                 fontSize: 15,
                                 fontWeight: FontWeight.bold,
                               ),
@@ -195,9 +195,9 @@ class _RecordedVideoPreviewDialogState
                           ),
                           if (!_isUploading)
                             IconButton(
-                              icon: const Icon(
+                              icon: Icon(
                                 Icons.close,
-                                color: Colors.white70,
+                                color: context.colors.textSecondary,
                                 size: 22,
                               ),
                               padding: EdgeInsets.zero,
@@ -224,30 +224,34 @@ class _RecordedVideoPreviewDialogState
                     // Project Selection Dropdown
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                      color: const Color(0xFF1E1E1E),
+                      color: context.colors.surface,
                       child: Consumer<ProjectProvider>(
                         builder: (context, projectProvider, child) {
                           return DropdownButtonFormField<String>(
                             value: _selectedProjectId,
                             decoration: InputDecoration(
                               labelText: 'Pilih Project *',
-                              labelStyle: const TextStyle(color: Colors.white70),
+                              labelStyle: TextStyle(
+                                color: context.colors.textSecondary,
+                              ),
                               filled: true,
-                              fillColor: Colors.black45,
+                              fillColor: context.colors.surfaceAlt,
                               border: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(12),
                               ),
                               enabledBorder: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(12),
-                                borderSide: const BorderSide(color: Colors.white24),
+                                borderSide: BorderSide(
+                                  color: context.colors.borderSubtle,
+                                ),
                               ),
                               focusedBorder: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(12),
                                 borderSide: const BorderSide(color: AppTheme.primaryColor),
                               ),
                             ),
-                            dropdownColor: const Color(0xFF2E2E2E),
-                            style: const TextStyle(color: Colors.white),
+                            dropdownColor: context.colors.surface,
+                            style: TextStyle(color: context.colors.textPrimary),
                             items: projectProvider.projects.map((project) {
                               return DropdownMenuItem<String>(
                                 value: project.id,
@@ -267,7 +271,7 @@ class _RecordedVideoPreviewDialogState
                     // Action Buttons (Ulangi & Upload)
                     Container(
                       padding: const EdgeInsets.only(left: 16, right: 16, bottom: 16),
-                      color: const Color(0xFF1E1E1E),
+                      color: context.colors.surface,
                       child: Row(
                         children: [
                           // Button Ulangi / Batal
@@ -275,20 +279,22 @@ class _RecordedVideoPreviewDialogState
                             flex: 2,
                             child: OutlinedButton.icon(
                               onPressed: _isUploading ? null : _handleCancel,
-                              icon: const Icon(
+                              icon: Icon(
                                 Icons.replay_rounded,
                                 size: 18,
-                                color: Colors.white70,
+                                color: context.colors.textSecondary,
                               ),
-                              label: const Text(
+                              label: Text(
                                 'Ulangi',
                                 style: TextStyle(
-                                  color: Colors.white70,
+                                  color: context.colors.textSecondary,
                                   fontWeight: FontWeight.bold,
                                 ),
                               ),
                               style: OutlinedButton.styleFrom(
-                                side: const BorderSide(color: Colors.white24),
+                                side: BorderSide(
+                                  color: context.colors.borderSubtle,
+                                ),
                                 padding: const EdgeInsets.symmetric(
                                   vertical: 12,
                                 ),
@@ -430,7 +436,7 @@ class _RecordedVideoPreviewDialogState
   Widget _buildScrubberBar() {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
-      color: Colors.black54,
+      color: context.colors.surfaceAlt,
       child: ValueListenableBuilder(
         valueListenable: _controller!,
         builder: (context, VideoPlayerValue value, child) {
@@ -446,7 +452,7 @@ class _RecordedVideoPreviewDialogState
                   value.isPlaying
                       ? Icons.pause_rounded
                       : Icons.play_arrow_rounded,
-                  color: Colors.white,
+                  color: context.colors.textPrimary,
                   size: 22,
                 ),
                 padding: EdgeInsets.zero,
@@ -456,7 +462,7 @@ class _RecordedVideoPreviewDialogState
               const SizedBox(width: 8),
               Text(
                 _formatDuration(value.position),
-                style: const TextStyle(color: Colors.white70, fontSize: 11),
+                style: TextStyle(color: context.colors.textSecondary, fontSize: 11),
               ),
               Expanded(
                 child: SliderTheme(
@@ -466,7 +472,7 @@ class _RecordedVideoPreviewDialogState
                     ),
                     trackHeight: 3,
                     activeTrackColor: AppTheme.primaryColor,
-                    inactiveTrackColor: Colors.white24,
+                    inactiveTrackColor: context.colors.borderSubtle,
                     thumbColor: AppTheme.primaryColor,
                     overlayShape: const RoundSliderOverlayShape(
                       overlayRadius: 10,
@@ -488,7 +494,7 @@ class _RecordedVideoPreviewDialogState
               ),
               Text(
                 _formatDuration(value.duration),
-                style: const TextStyle(color: Colors.white70, fontSize: 11),
+                style: TextStyle(color: context.colors.textSecondary, fontSize: 11),
               ),
             ],
           );

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:uvip/core/theme/app_theme.dart';
 
 class DataSummaryCard extends StatelessWidget {
   final String title;
@@ -20,9 +21,9 @@ class DataSummaryCard extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 16.0, horizontal: 8.0),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: context.colors.surface,
           borderRadius: BorderRadius.circular(12.0),
-          border: Border.all(color: Colors.grey.shade200),
+          border: Border.all(color: context.colors.borderSubtle),
         ),
         child: Column(
           children: [

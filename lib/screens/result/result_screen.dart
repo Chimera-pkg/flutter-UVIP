@@ -52,21 +52,24 @@ class _ResultScreenState extends State<ResultScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppTheme.backgroundColor,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
         centerTitle: true,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios, color: Colors.black87),
+          icon: Icon(
+            Icons.arrow_back_ios,
+            color: context.colors.textPrimary,
+          ),
           onPressed: () {
             Navigator.pop(context);
           },
         ),
-        title: const Text(
+        title: Text(
           'Hasil Segmentasi',
           style: TextStyle(
-            color: Colors.black87,
+            color: context.colors.textPrimary,
             fontWeight: FontWeight.bold,
             fontSize: 18,
           ),
@@ -153,7 +156,7 @@ class _ResultScreenState extends State<ResultScreen> {
             child: Screenshot(
               controller: _screenshotController,
               child: Container(
-                color: AppTheme.backgroundColor,
+                color: Theme.of(context).scaffoldBackgroundColor,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -163,9 +166,9 @@ class _ResultScreenState extends State<ResultScreen> {
                       child: Container(
                         padding: const EdgeInsets.all(16),
                         decoration: BoxDecoration(
-                          color: Colors.white,
+                          color: context.colors.surface,
                           borderRadius: BorderRadius.circular(16),
-                          border: Border.all(color: Colors.grey.shade200),
+                          border: Border.all(color: context.colors.borderSubtle),
                         ),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -178,7 +181,7 @@ class _ResultScreenState extends State<ResultScreen> {
                                       Container(
                                         padding: const EdgeInsets.all(8),
                                         decoration: BoxDecoration(
-                                          color: Colors.teal.shade50,
+                                          color: Colors.teal.withValues(alpha: 0.12),
                                           borderRadius: BorderRadius.circular(
                                             8,
                                           ),
@@ -195,10 +198,11 @@ class _ResultScreenState extends State<ResultScreen> {
                                           crossAxisAlignment:
                                               CrossAxisAlignment.start,
                                           children: [
-                                            const Text(
+                                            Text(
                                               'Proyek',
                                               style: TextStyle(
-                                                color: Colors.black54,
+                                                color:
+                                                    context.colors.textSecondary,
                                                 fontSize: 12,
                                               ),
                                             ),
@@ -224,7 +228,7 @@ class _ResultScreenState extends State<ResultScreen> {
                                       Container(
                                         padding: const EdgeInsets.all(8),
                                         decoration: BoxDecoration(
-                                          color: Colors.teal.shade50,
+                                          color: Colors.teal.withValues(alpha: 0.12),
                                           borderRadius: BorderRadius.circular(
                                             8,
                                           ),
@@ -241,10 +245,11 @@ class _ResultScreenState extends State<ResultScreen> {
                                           crossAxisAlignment:
                                               CrossAxisAlignment.start,
                                           children: [
-                                            const Text(
+                                            Text(
                                               'Nama File',
                                               style: TextStyle(
-                                                color: Colors.black54,
+                                                color:
+                                                    context.colors.textSecondary,
                                                 fontSize: 12,
                                               ),
                                             ),
@@ -298,22 +303,26 @@ class _ResultScreenState extends State<ResultScreen> {
                                                       height: 200,
                                                       width: double.infinity,
                                                       color:
-                                                          Colors.grey.shade300,
-                                                      child: const Icon(
+                                                          context
+                                                              .colors
+                                                              .surfaceAlt,
+                                                      child: Icon(
                                                         Icons.broken_image,
                                                         size: 64,
-                                                        color: Colors.grey,
+                                                        color: context
+                                                            .colors
+                                                            .textMuted,
                                                       ),
                                                     ),
                                           ))
                                   : Container(
                                       height: 200,
                                       width: double.infinity,
-                                      color: Colors.grey.shade300,
-                                      child: const Icon(
+                                      color: context.colors.surfaceAlt,
+                                      child: Icon(
                                         Icons.image,
                                         size: 64,
-                                        color: Colors.grey,
+                                        color: context.colors.textMuted,
                                       ),
                                     ),
                             ),
@@ -336,9 +345,9 @@ class _ResultScreenState extends State<ResultScreen> {
                       child: Container(
                         padding: const EdgeInsets.all(16),
                         decoration: BoxDecoration(
-                          color: Colors.white,
+                          color: context.colors.surface,
                           borderRadius: BorderRadius.circular(16),
-                          border: Border.all(color: Colors.grey.shade200),
+                          border: Border.all(color: context.colors.borderSubtle),
                         ),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -425,22 +434,26 @@ class _ResultScreenState extends State<ResultScreen> {
                                                       height: 200,
                                                       width: double.infinity,
                                                       color:
-                                                          Colors.grey.shade300,
-                                                      child: const Icon(
+                                                          context
+                                                              .colors
+                                                              .surfaceAlt,
+                                                      child: Icon(
                                                         Icons.broken_image,
                                                         size: 64,
-                                                        color: Colors.grey,
+                                                        color: context
+                                                            .colors
+                                                            .textMuted,
                                                       ),
                                                     ),
                                           ))
                                   : Container(
                                       height: 200,
                                       width: double.infinity,
-                                      color: Colors.grey.shade300,
-                                      child: const Icon(
+                                      color: context.colors.surfaceAlt,
+                                      child: Icon(
                                         Icons.image,
                                         size: 64,
-                                        color: Colors.grey,
+                                        color: context.colors.textMuted,
                                       ),
                                     ),
                             ),
@@ -486,10 +499,10 @@ class _ResultScreenState extends State<ResultScreen> {
                         children: [
                           const SectionHeader(title: 'Faktor Pengaruh UVI'),
                           const SizedBox(height: 4),
-                          const Text(
+                          Text(
                             'Kombinasi faktor positif dan negatif berikut membentuk nilai UVI.',
                             style: TextStyle(
-                              color: Colors.black54,
+                              color: context.colors.textSecondary,
                               fontSize: 12,
                             ),
                           ),
@@ -767,9 +780,9 @@ class _ResultScreenState extends State<ResultScreen> {
           const SizedBox(height: 16),
           Container(
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: context.colors.surface,
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: Colors.grey.shade200),
+              border: Border.all(color: context.colors.borderSubtle),
             ),
             padding: const EdgeInsets.all(20),
             child: Column(
@@ -828,9 +841,9 @@ class _ResultScreenState extends State<ResultScreen> {
                           const SizedBox(height: 8),
                           Text(
                             suggestionText,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 12,
-                              color: Colors.black87,
+                              color: context.colors.textPrimary,
                               height: 1.45,
                             ),
                             maxLines: 6,
@@ -842,14 +855,14 @@ class _ResultScreenState extends State<ResultScreen> {
                   ],
                 ),
                 const SizedBox(height: 20),
-                const Divider(height: 1, color: Colors.black12),
+                Divider(height: 1, color: context.colors.borderSubtle),
                 const SizedBox(height: 16),
-                const Text(
+                Text(
                   'Informasi Lokasi',
                   style: TextStyle(
                     fontWeight: FontWeight.bold,
                     fontSize: 14,
-                    color: Colors.black87,
+                    color: context.colors.textPrimary,
                   ),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
@@ -873,9 +886,9 @@ class _ResultScreenState extends State<ResultScreen> {
                                 widget.photo?.streetName ??
                                 '-',
                             textAlign: TextAlign.center,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 11,
-                              color: Colors.black87,
+                              color: context.colors.textPrimary,
                               height: 1.3,
                             ),
                             maxLines: 2,
@@ -896,9 +909,9 @@ class _ResultScreenState extends State<ResultScreen> {
                           Text(
                             "${provider.locationInfo['date'] ?? '-'}\n${provider.locationInfo['time'] ?? '-'}",
                             textAlign: TextAlign.center,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 11,
-                              color: Colors.black87,
+                              color: context.colors.textPrimary,
                               height: 1.3,
                             ),
                             maxLines: 2,
@@ -919,9 +932,9 @@ class _ResultScreenState extends State<ResultScreen> {
                           Text(
                             "Lat/Long\n$latLngDisplay",
                             textAlign: TextAlign.center,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 11,
-                              color: Colors.black87,
+                              color: context.colors.textPrimary,
                               height: 1.3,
                             ),
                             maxLines: 2,
@@ -1067,9 +1080,9 @@ class _ResultScreenState extends State<ResultScreen> {
           const SizedBox(height: 16),
           Container(
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: context.colors.surface,
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: Colors.grey.shade200),
+              border: Border.all(color: context.colors.borderSubtle),
             ),
             child: Column(
               children: [
@@ -1079,28 +1092,28 @@ class _ResultScreenState extends State<ResultScreen> {
                   subtitle: 'Tingkat dominasi bangunan terhadap lanskap',
                   percentage: buildingPct,
                 ),
-                const Divider(height: 1, color: Colors.black12),
+                Divider(height: 1, color: context.colors.borderSubtle),
                 _buildIndicatorRow(
                   icon: Icons.park_outlined,
                   title: 'Tutupan Vegetasi',
                   subtitle: 'Proporsi area hijau seperti pohon dan taman',
                   percentage: vegetationPct,
                 ),
-                const Divider(height: 1, color: Colors.black12),
+                Divider(height: 1, color: context.colors.borderSubtle),
                 _buildIndicatorRow(
                   icon: Icons.wb_sunny_outlined,
                   title: 'Keterbukaan Langit',
                   subtitle: 'Tingkat keterbukaan ruang langit',
                   percentage: skyPct,
                 ),
-                const Divider(height: 1, color: Colors.black12),
+                Divider(height: 1, color: context.colors.borderSubtle),
                 _buildIndicatorRow(
                   icon: Icons.directions_walk,
                   title: 'Aksesibilitas Area',
                   subtitle: 'Tingkat kemudahan akses bagi pejalan kaki',
                   percentage: walkabilityPct,
                 ),
-                const Divider(height: 1, color: Colors.black12),
+                Divider(height: 1, color: context.colors.borderSubtle),
                 _buildIndicatorRow(
                   icon: Icons.storefront_outlined,
                   title: 'Dominasi Visual',
@@ -1128,10 +1141,10 @@ class _ResultScreenState extends State<ResultScreen> {
           Container(
             padding: const EdgeInsets.all(8),
             decoration: BoxDecoration(
-              color: Colors.blue.shade50,
+              color: Colors.blue.withValues(alpha: 0.12),
               borderRadius: BorderRadius.circular(8),
             ),
-            child: Icon(icon, color: const Color(0xFF1E3A5F), size: 24),
+            child: Icon(icon, color: context.colors.textPrimary, size: 24),
           ),
           const SizedBox(width: 14),
           Expanded(
@@ -1140,16 +1153,19 @@ class _ResultScreenState extends State<ResultScreen> {
               children: [
                 Text(
                   title,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontWeight: FontWeight.bold,
                     fontSize: 13,
-                    color: Colors.black87,
+                    color: context.colors.textPrimary,
                   ),
                 ),
                 const SizedBox(height: 4),
                 Text(
                   subtitle,
-                  style: const TextStyle(color: Colors.black54, fontSize: 11),
+                  style: TextStyle(
+                    color: context.colors.textSecondary,
+                    fontSize: 11,
+                  ),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
@@ -1165,16 +1181,16 @@ class _ResultScreenState extends State<ResultScreen> {
               children: [
                 CircularProgressIndicator(
                   value: (percentage / 100).clamp(0.0, 1.0),
-                  backgroundColor: Colors.grey.shade200,
-                  color: const Color(0xFF1E3A5F),
+                  backgroundColor: context.colors.borderSubtle,
+                  color: context.colors.textPrimary,
                   strokeWidth: 4,
                 ),
                 Text(
                   '${percentage.toStringAsFixed(1)}%',
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontWeight: FontWeight.bold,
                     fontSize: 10,
-                    color: Colors.black87,
+                    color: context.colors.textPrimary,
                   ),
                 ),
               ],
@@ -1194,12 +1210,12 @@ class _ResultScreenState extends State<ResultScreen> {
   Widget _buildComparisonImage(String url, {required bool isAi}) {
     if (url.isEmpty) {
       return Container(
-        color: Colors.grey.shade200,
+        color: context.colors.surfaceAlt,
         child: Center(
           child: Icon(
             isAi ? Icons.auto_awesome : Icons.image_outlined,
             size: 48,
-            color: Colors.grey.shade400,
+            color: context.colors.textMuted,
           ),
         ),
       );
@@ -1211,7 +1227,7 @@ class _ResultScreenState extends State<ResultScreen> {
       width: double.infinity,
       height: double.infinity,
       errorBuilder: (context, error, stackTrace) => Container(
-        color: Colors.grey.shade300,
+        color: context.colors.surfaceAlt,
         child: Center(
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -1219,14 +1235,17 @@ class _ResultScreenState extends State<ResultScreen> {
               Icon(
                 isAi ? Icons.auto_awesome : Icons.broken_image,
                 size: 36,
-                color: Colors.grey.shade500,
+                color: context.colors.textMuted,
               ),
               const SizedBox(height: 6),
               Text(
                 isAi
                     ? 'Gambar AI belum tersedia'
                     : 'Gambar asli tidak dapat dimuat',
-                style: TextStyle(fontSize: 11, color: Colors.grey.shade600),
+                style: TextStyle(
+                  fontSize: 11,
+                  color: context.colors.textSecondary,
+                ),
               ),
             ],
           ),
@@ -1260,11 +1279,13 @@ class _ResultScreenState extends State<ResultScreen> {
         : const Color(0xFFEF4444);
     final Color bgColor = isSelected
         ? activeColor.withValues(alpha: 0.12)
-        : Colors.white;
-    final Color borderColor = isSelected ? activeColor : Colors.grey.shade300;
+        : context.colors.surface;
+    final Color borderColor = isSelected
+        ? activeColor
+        : context.colors.borderSubtle;
     final Color contentColor = isSelected
         ? activeColor
-        : const Color(0xFF475569);
+        : context.colors.textSecondary;
 
     return Material(
       color: Colors.transparent,
@@ -1474,9 +1495,9 @@ class _ResultScreenState extends State<ResultScreen> {
           Container(
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: context.colors.surface,
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: Colors.grey.shade200),
+              border: Border.all(color: context.colors.borderSubtle),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -1494,9 +1515,9 @@ class _ResultScreenState extends State<ResultScreen> {
                     Expanded(
                       child: Text(
                         suggestionText,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 12,
-                          color: Colors.black87,
+                          color: context.colors.textPrimary,
                           height: 1.45,
                         ),
                       ),
@@ -1511,19 +1532,19 @@ class _ResultScreenState extends State<ResultScreen> {
                   children: [
                     Row(
                       mainAxisSize: MainAxisSize.min,
-                      children: const [
+                      children: [
                         Icon(
                           Icons.compare_arrows_rounded,
                           size: 16,
-                          color: Color(0xFF475569),
+                          color: context.colors.textSecondary,
                         ),
-                        SizedBox(width: 6),
+                        const SizedBox(width: 6),
                         Text(
                           'Geser untuk membandingkan',
                           style: TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w600,
-                            color: Color(0xFF475569),
+                            color: context.colors.textSecondary,
                           ),
                         ),
                       ],
@@ -1532,9 +1553,9 @@ class _ResultScreenState extends State<ResultScreen> {
                     Expanded(
                       child: Text(
                         fileAndLocation,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 11,
-                          color: Color(0xFF64748B),
+                          color: context.colors.textSecondary,
                         ),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
@@ -1552,7 +1573,7 @@ class _ResultScreenState extends State<ResultScreen> {
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(16),
                     border: Border.all(
-                      color: const Color(0xFF1E293B),
+                      color: context.colors.borderSubtle,
                       width: 1.5,
                     ),
                   ),
@@ -1702,9 +1723,8 @@ class _ResultScreenState extends State<ResultScreen> {
                                         vertical: 5,
                                       ),
                                       decoration: BoxDecoration(
-                                        color: Colors.white.withValues(
-                                          alpha: 0.95,
-                                        ),
+                                        color: context.colors.surface
+                                            .withValues(alpha: 0.95),
                                         borderRadius: BorderRadius.circular(8),
                                         boxShadow: [
                                           BoxShadow(
@@ -1715,10 +1735,10 @@ class _ResultScreenState extends State<ResultScreen> {
                                           ),
                                         ],
                                       ),
-                                      child: const Text(
+                                      child: Text(
                                         'Sesudah · Konsep AI',
                                         style: TextStyle(
-                                          color: Color(0xFF0F172A),
+                                          color: context.colors.textPrimary,
                                           fontSize: 12,
                                           fontWeight: FontWeight.bold,
                                         ),
@@ -1864,7 +1884,7 @@ class _ResultScreenState extends State<ResultScreen> {
                               fontWeight: FontWeight.w600,
                               color: _comparisonSliderPosition >= 0.8
                                   ? AppTheme.primaryColor
-                                  : const Color(0xFF64748B),
+                                  : context.colors.textSecondary,
                             ),
                           ),
                         ),
@@ -1885,13 +1905,13 @@ class _ResultScreenState extends State<ResultScreen> {
                         child: Container(
                           padding: const EdgeInsets.all(6),
                           decoration: BoxDecoration(
-                            color: Colors.grey.shade100,
+                            color: context.colors.surfaceAlt,
                             shape: BoxShape.circle,
                           ),
-                          child: const Icon(
+                          child: Icon(
                             Icons.swap_horiz_rounded,
                             size: 18,
-                            color: Color(0xFF475569),
+                            color: context.colors.textSecondary,
                           ),
                         ),
                       ),
@@ -1914,7 +1934,7 @@ class _ResultScreenState extends State<ResultScreen> {
                               fontWeight: FontWeight.w600,
                               color: _comparisonSliderPosition <= 0.2
                                   ? AppTheme.primaryColor
-                                  : const Color(0xFF64748B),
+                                  : context.colors.textSecondary,
                             ),
                           ),
                         ),
@@ -1925,9 +1945,12 @@ class _ResultScreenState extends State<ResultScreen> {
                 const SizedBox(height: 8),
 
                 // Image caption
-                const Text(
+                Text(
                   'Simulasi perbaikan koridor jalan dengan penambahan pohon peneduh dan pelebaran trotoar ramah pejalan kaki.',
-                  style: TextStyle(color: Colors.black54, fontSize: 10),
+                  style: TextStyle(
+                    color: context.colors.textSecondary,
+                    fontSize: 10,
+                  ),
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 12),
@@ -1939,19 +1962,19 @@ class _ResultScreenState extends State<ResultScreen> {
                     vertical: 10,
                   ),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFF8FAFC),
+                    color: context.colors.surfaceAlt,
                     borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: Colors.grey.shade200),
+                    border: Border.all(color: context.colors.borderSubtle),
                   ),
                   child: Row(
                     children: [
-                      const Expanded(
+                      Expanded(
                         child: Text(
                           'Penilaian visualisasi AI',
                           style: TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w600,
-                            color: Color(0xFF475569),
+                            color: context.colors.textSecondary,
                           ),
                         ),
                       ),
@@ -1991,12 +2014,12 @@ class _ResultScreenState extends State<ResultScreen> {
                 // Infographic section
                 if (fullInfographicUrl.isNotEmpty) ...[
                   const SizedBox(height: 20),
-                  const Text(
+                  Text(
                     'Infografis Rekomendasi AI',
                     style: TextStyle(
                       fontWeight: FontWeight.bold,
                       fontSize: 13,
-                      color: Colors.black87,
+                      color: context.colors.textPrimary,
                     ),
                   ),
                   const SizedBox(height: 10),
@@ -2040,7 +2063,9 @@ class _ResultScreenState extends State<ResultScreen> {
                     child: Container(
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(12),
-                        border: Border.all(color: Colors.grey.shade300),
+                        border: Border.all(
+                          color: context.colors.borderSubtle,
+                        ),
                       ),
                       clipBehavior: Clip.antiAlias,
                       child: Stack(
@@ -2054,7 +2079,7 @@ class _ResultScreenState extends State<ResultScreen> {
                                 Container(
                                   height: 180,
                                   width: double.infinity,
-                                  color: Colors.grey.shade100,
+                                  color: context.colors.surfaceAlt,
                                   child: Center(
                                     child: Column(
                                       mainAxisAlignment:
@@ -2063,14 +2088,15 @@ class _ResultScreenState extends State<ResultScreen> {
                                         Icon(
                                           Icons.image_not_supported_outlined,
                                           size: 40,
-                                          color: Colors.grey.shade400,
+                                          color: context.colors.textMuted,
                                         ),
                                         const SizedBox(height: 6),
                                         Text(
                                           'Infografis tidak dapat dimuat',
                                           style: TextStyle(
                                             fontSize: 11,
-                                            color: Colors.grey.shade500,
+                                            color:
+                                                context.colors.textSecondary,
                                           ),
                                         ),
                                       ],
@@ -2120,15 +2146,15 @@ class _ResultScreenState extends State<ResultScreen> {
                   onPressed: () => _showAdviceModal(context, provider),
                   style: OutlinedButton.styleFrom(
                     minimumSize: const Size(double.infinity, 44),
-                    side: BorderSide(color: Colors.grey.shade400),
+                    side: BorderSide(color: context.colors.textMuted),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(24),
                     ),
                   ),
-                  child: const Text(
+                  child: Text(
                     'Lihat Rekomendasi AI',
                     style: TextStyle(
-                      color: Colors.black87,
+                      color: context.colors.textPrimary,
                       fontWeight: FontWeight.bold,
                       fontSize: 13,
                     ),
@@ -2150,7 +2176,7 @@ class _ResultScreenState extends State<ResultScreen> {
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
-      backgroundColor: Colors.white,
+      backgroundColor: context.colors.surface,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
@@ -2172,26 +2198,26 @@ class _ResultScreenState extends State<ResultScreen> {
                       width: 40,
                       height: 4,
                       decoration: BoxDecoration(
-                        color: Colors.grey.shade300,
+                        color: context.colors.borderSubtle,
                         borderRadius: BorderRadius.circular(2),
                       ),
                     ),
                   ),
                   const SizedBox(height: 16),
                   Row(
-                    children: const [
-                      Icon(
+                    children: [
+                      const Icon(
                         Icons.auto_awesome,
                         color: AppTheme.primaryColor,
                         size: 24,
                       ),
-                      SizedBox(width: 8),
+                      const SizedBox(width: 8),
                       Text(
                         'Rekomendasi & Analisis AI',
                         style: TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.bold,
-                          color: Colors.black87,
+                          color: context.colors.textPrimary,
                         ),
                       ),
                     ],
@@ -2200,20 +2226,20 @@ class _ResultScreenState extends State<ResultScreen> {
 
                   if (advice?.diagnosis != null &&
                       advice!.diagnosis!.isNotEmpty) ...[
-                    const Text(
+                    Text(
                       'Diagnosis',
                       style: TextStyle(
                         fontWeight: FontWeight.bold,
                         fontSize: 14,
-                        color: Colors.black87,
+                        color: context.colors.textPrimary,
                       ),
                     ),
                     const SizedBox(height: 6),
                     Text(
                       advice.diagnosis!,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 13,
-                        color: Colors.black87,
+                        color: context.colors.textPrimary,
                         height: 1.45,
                       ),
                     ),
@@ -2223,12 +2249,12 @@ class _ResultScreenState extends State<ResultScreen> {
                   ],
 
                   if (advice != null && advice.rekomendasi.isNotEmpty) ...[
-                    const Text(
+                    Text(
                       'Tindakan Rekomendasi',
                       style: TextStyle(
                         fontWeight: FontWeight.bold,
                         fontSize: 14,
-                        color: Colors.black87,
+                        color: context.colors.textPrimary,
                       ),
                     ),
                     const SizedBox(height: 10),
@@ -2237,9 +2263,11 @@ class _ResultScreenState extends State<ResultScreen> {
                         margin: const EdgeInsets.only(bottom: 12),
                         padding: const EdgeInsets.all(12),
                         decoration: BoxDecoration(
-                          color: Colors.teal.shade50.withValues(alpha: 0.4),
+                          color: Colors.teal.withValues(alpha: 0.1),
                           borderRadius: BorderRadius.circular(12),
-                          border: Border.all(color: Colors.teal.shade100),
+                          border: Border.all(
+                            color: Colors.teal.withValues(alpha: 0.3),
+                          ),
                         ),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -2271,7 +2299,7 @@ class _ResultScreenState extends State<ResultScreen> {
                                   Text(
                                     'Prioritas ${item.prioritas}',
                                     style: TextStyle(
-                                      color: Colors.grey.shade700,
+                                      color: context.colors.textSecondary,
                                       fontSize: 11,
                                       fontWeight: FontWeight.w600,
                                     ),
@@ -2281,10 +2309,10 @@ class _ResultScreenState extends State<ResultScreen> {
                             const SizedBox(height: 8),
                             Text(
                               item.tindakan,
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 13,
                                 fontWeight: FontWeight.w600,
-                                color: Colors.black87,
+                                color: context.colors.textPrimary,
                               ),
                             ),
                             if (item.dampak != null &&
@@ -2303,9 +2331,9 @@ class _ResultScreenState extends State<ResultScreen> {
                               const SizedBox(height: 2),
                               Text(
                                 'Standar: ${item.standar}',
-                                style: const TextStyle(
+                                style: TextStyle(
                                   fontSize: 10,
-                                  color: Colors.black54,
+                                  color: context.colors.textSecondary,
                                 ),
                               ),
                             ],
@@ -2319,12 +2347,12 @@ class _ResultScreenState extends State<ResultScreen> {
                   ],
 
                   if (suggestions.isNotEmpty) ...[
-                    const Text(
+                    Text(
                       'Saran Perbaikan Visual',
                       style: TextStyle(
                         fontWeight: FontWeight.bold,
                         fontSize: 14,
-                        color: Colors.black87,
+                        color: context.colors.textPrimary,
                       ),
                     ),
                     const SizedBox(height: 8),
@@ -2345,9 +2373,9 @@ class _ResultScreenState extends State<ResultScreen> {
                             Expanded(
                               child: Text(
                                 sug,
-                                style: const TextStyle(
+                                style: TextStyle(
                                   fontSize: 13,
-                                  color: Colors.black87,
+                                  color: context.colors.textPrimary,
                                   height: 1.4,
                                 ),
                               ),
@@ -2364,9 +2392,11 @@ class _ResultScreenState extends State<ResultScreen> {
                     Container(
                       padding: const EdgeInsets.all(12),
                       decoration: BoxDecoration(
-                        color: Colors.amber.shade50,
+                        color: Colors.amber.withValues(alpha: 0.12),
                         borderRadius: BorderRadius.circular(10),
-                        border: Border.all(color: Colors.amber.shade200),
+                        border: Border.all(
+                          color: Colors.amber.withValues(alpha: 0.35),
+                        ),
                       ),
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -2374,7 +2404,10 @@ class _ResultScreenState extends State<ResultScreen> {
                           Icon(
                             Icons.info_outline,
                             size: 18,
-                            color: Colors.amber.shade900,
+                            color: Theme.of(context).brightness ==
+                                    Brightness.dark
+                                ? context.colors.warning
+                                : Colors.amber.shade900,
                           ),
                           const SizedBox(width: 8),
                           Expanded(
@@ -2382,7 +2415,10 @@ class _ResultScreenState extends State<ResultScreen> {
                               advice.caveat!,
                               style: TextStyle(
                                 fontSize: 11,
-                                color: Colors.amber.shade900,
+                                color: Theme.of(context).brightness ==
+                                        Brightness.dark
+                                    ? context.colors.warning
+                                    : Colors.amber.shade900,
                                 height: 1.35,
                               ),
                             ),
@@ -2413,7 +2449,10 @@ class _ResultScreenState extends State<ResultScreen> {
         Expanded(
           child: Text(
             label,
-            style: const TextStyle(fontSize: 12, color: Colors.black54),
+            style: TextStyle(
+              fontSize: 12,
+              color: context.colors.textSecondary,
+            ),
             overflow: TextOverflow.ellipsis,
           ),
         ),

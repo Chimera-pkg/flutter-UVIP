@@ -10,6 +10,7 @@ import 'package:uvip/providers/map_provider.dart';
 import 'package:uvip/providers/aicam_provider.dart';
 import 'package:uvip/providers/auth_provider.dart';
 import 'package:uvip/providers/project_provider.dart';
+import 'package:uvip/providers/theme_provider.dart';
 import 'package:uvip/screens/auth/login_screen.dart';
 import 'package:uvip/screens/dashboard/main_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -21,6 +22,7 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final prefs = await SharedPreferences.getInstance();
   final hasToken = prefs.getString('access_token') != null;
+  final themeMode = await ThemeProvider.load();
 
   runApp(
     MultiProvider(
@@ -33,6 +35,9 @@ void main() async {
         ChangeNotifierProvider(create: (_) => AiCamProvider()),
         ChangeNotifierProvider(create: (_) => AuthProvider()),
         ChangeNotifierProvider(create: (_) => ResultProvider()),
+        ChangeNotifierProvider(
+          create: (_) => ThemeProvider(initialMode: themeMode),
+        ),
       ],
       child: MyApp(isLoggedIn: hasToken),
     ),
@@ -46,11 +51,15 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final themeProvider = Provider.of<ThemeProvider>(context);
+
     return MaterialApp(
       navigatorKey: navigatorKey,
       navigatorObservers: [routeObserver],
       title: 'Urban Lens',
       theme: AppTheme.lightTheme,
+      darkTheme: AppTheme.darkTheme,
+      themeMode: themeProvider.mode,
       home: isLoggedIn ? const MainScreen() : const LoginScreen(),
       debugShowCheckedModeBanner: false,
     );

@@ -6,6 +6,13 @@ import 'package:uvip/services/project_service.dart';
 class ProjectProvider with ChangeNotifier {
   final ProjectService _projectService = ProjectService();
 
+  /// Maksimum `size` yang diterima backend.
+  static const int _pageSize = 100;
+
+  /// Media (foto/video) diambil hanya saat daftar project dibutuhkan,
+  /// dan di-cache sebentar agar pindah tab tidak memicu request berulang.
+  static const Duration _uploadCacheTtl = Duration(seconds: 30);
+
   List<ProjectModel> _projects = [];
   List<ProjectModel> get projects => _projects;
 
@@ -18,73 +25,182 @@ class ProjectProvider with ChangeNotifier {
   ProjectModel? _selectedProject;
   ProjectModel? get selectedProject => _selectedProject;
 
-  // Pagination
+  // Pagination (data diambil sekaligus; field dipertahankan untuk UI lama)
   int _currentPage = 1;
   int _totalPages = 1;
   bool _isFetchingMore = false;
   bool get isFetchingMore => _isFetchingMore;
-  final int _pageSize = 10;
   int _totalData = 0;
   int get totalData => _totalData;
 
-  Future<void> fetchProjects({bool isLoadMore = false, bool isRefresh = false}) async {
+  // Tanggal upload terakhir per project (hasil agregasi endpoint media).
+  Map<String, DateTime> _lastUploadById = {};
+  DateTime? _lastUploadFetchedAt;
+
+  Future<void> fetchProjects({
+    bool isLoadMore = false,
+    bool isRefresh = false,
+    bool withUploadDates = false,
+    bool refreshUploads = false,
+  }) async {
     if (isLoadMore) {
       if (_currentPage >= _totalPages || _isFetchingMore) return;
       _isFetchingMore = true;
-      _currentPage++;
       notifyListeners();
     } else {
       if (!isRefresh) {
         _isLoading = true;
         _projects.clear();
       }
-      _currentPage = 1;
       _errorMessage = null;
       notifyListeners();
     }
 
     try {
-      final response = await _projectService.getProjects(page: _currentPage, size: _pageSize);
-      dynamic rawData = response.data;
-      if (rawData is String) {
+      if (withUploadDates) {
+        await _loadLastUploads(force: refreshUploads);
+      }
+      final fetched = await _fetchAllProjects();
+      _projects = fetched
+          .map(_withUploadDate)
+          .toList(growable: true);
+    } catch (e) {
+      _errorMessage = 'Gagal memuat project: $e';
+    } finally {
+      _isFetchingMore = false;
+      _isLoading = false;
+      notifyListeners();
+    }
+  }
+
+  /// Ambil seluruh halaman project (backend membatasi 100 per halaman).
+  Future<List<ProjectModel>> _fetchAllProjects() async {
+    final all = <ProjectModel>[];
+    var page = 1;
+    var totalPages = 1;
+
+    do {
+      final response = await _projectService.getProjects(
+        page: page,
+        size: _pageSize,
+      );
+      final parsed = _parsePage(response.data);
+      all.addAll(parsed.projects);
+      totalPages = parsed.totalPages;
+      if (parsed.totalData > 0) _totalData = parsed.totalData;
+      page++;
+    } while (page <= totalPages);
+
+    _totalPages = totalPages <= 0 ? 1 : totalPages;
+    _currentPage = _totalPages;
+    if (_totalData == 0) _totalData = all.length;
+    return all;
+  }
+
+  ({
+    List<ProjectModel> projects,
+    int totalPages,
+    int totalData,
+  }) _parsePage(dynamic rawData) {
+    dynamic data = rawData;
+    if (data is String) {
+      try {
+        data = jsonDecode(data);
+      } catch (_) {}
+    }
+
+    List<dynamic> rows = [];
+    var totalPages = 1;
+    var totalData = 0;
+
+    if (data is List) {
+      rows = data;
+    } else if (data is Map) {
+      if (data['data'] is List) {
+        rows = data['data'];
+        totalPages = data['total_pages'] is int ? data['total_pages'] : 1;
+        totalData = data['total_data'] is int ? data['total_data'] : 0;
+      } else if (data['projects'] is List) {
+        rows = data['projects'];
+      }
+    }
+
+    return (
+      projects: rows.map((json) => ProjectModel.fromJson(json)).toList(),
+      totalPages: totalPages,
+      totalData: totalData,
+    );
+  }
+
+  /// Agregasi tanggal upload terakhir dari endpoint foto & video.
+  /// Gagal jaringan tidak dianggap error: urutan jatuh ke `created_at`.
+  Future<void> _loadLastUploads({bool force = false}) async {
+    final now = DateTime.now();
+    if (!force &&
+        _lastUploadFetchedAt != null &&
+        now.difference(_lastUploadFetchedAt!) < _uploadCacheTtl) {
+      return;
+    }
+
+    final latest = <String, DateTime>{};
+    try {
+      await _collectMediaDates('/street-photos/', latest);
+      await _collectMediaDates('/street-videos/', latest);
+      _lastUploadById = latest;
+      _lastUploadFetchedAt = now;
+    } catch (_) {
+      // biarkan cache lama / fallback ke created_at
+    }
+  }
+
+  Future<void> _collectMediaDates(
+    String path,
+    Map<String, DateTime> out,
+  ) async {
+    var page = 1;
+    var totalPages = 1;
+
+    do {
+      final response = await _projectService.getMediaPage(
+        path,
+        page: page,
+        size: _pageSize,
+      );
+
+      dynamic data = response.data;
+      if (data is String) {
         try {
-          rawData = jsonDecode(rawData);
+          data = jsonDecode(data);
         } catch (_) {}
       }
 
-      List<dynamic> listData = [];
-      if (rawData is List) {
-        listData = rawData;
-      } else if (rawData is Map) {
-        if (rawData['data'] is List) {
-          listData = rawData['data'];
-          _totalPages = rawData['total_pages'] ?? 1;
-          _totalData = rawData['total_data'] ?? 0;
-        } else if (rawData['projects'] is List) {
-          listData = rawData['projects'];
-        }
+      List<dynamic> rows = const [];
+      if (data is Map) {
+        if (data['data'] is List) rows = data['data'];
+        if (data['total_pages'] is int) totalPages = data['total_pages'];
+      } else if (data is List) {
+        rows = data;
       }
 
-      final newProjects = listData.map((json) => ProjectModel.fromJson(json)).toList();
-      
-      if (isLoadMore) {
-        _projects.addAll(newProjects);
-      } else {
-        _projects = newProjects;
+      for (final row in rows) {
+        if (row is! Map) continue;
+        final projectId = row['project_id']?.toString();
+        final createdAt = row['created_at']?.toString();
+        if (projectId == null || createdAt == null) continue;
+        final at = DateTime.tryParse(createdAt);
+        if (at == null) continue;
+        final prev = out[projectId];
+        if (prev == null || at.isAfter(prev)) out[projectId] = at;
       }
-    } catch (e) {
-      _errorMessage = 'Gagal memuat project: $e';
-      if (isLoadMore) {
-        _currentPage--;
-      }
-    } finally {
-      if (isLoadMore) {
-        _isFetchingMore = false;
-      } else {
-        _isLoading = false;
-      }
-      notifyListeners();
-    }
+
+      page++;
+    } while (page <= totalPages);
+  }
+
+  ProjectModel _withUploadDate(ProjectModel project) {
+    final at = _lastUploadById[project.id];
+    if (at == null) return project;
+    return project.copyWith(lastUploadAt: at.toIso8601String());
   }
 
   Future<ProjectModel?> createProject({
@@ -102,7 +218,7 @@ class ProjectProvider with ChangeNotifier {
         location: location,
         description: description,
       );
-      final newProject = ProjectModel.fromJson(response.data);
+      final newProject = _withUploadDate(ProjectModel.fromJson(response.data));
       _projects.insert(0, newProject);
       _isLoading = false;
       notifyListeners();
@@ -150,15 +266,16 @@ class ProjectProvider with ChangeNotifier {
                 )
               : updatedProject);
 
+      final withUpload = _withUploadDate(finalProject);
       if (index != -1) {
-        _projects[index] = finalProject;
+        _projects[index] = withUpload;
       }
       if (_selectedProject?.id == projectId) {
-        _selectedProject = finalProject;
+        _selectedProject = withUpload;
       }
       _isLoading = false;
       notifyListeners();
-      return finalProject;
+      return withUpload;
     } catch (e) {
       _isLoading = false;
       _errorMessage = 'Gagal memperbarui project: $e';
@@ -174,8 +291,9 @@ class ProjectProvider with ChangeNotifier {
 
       final index = _projects.indexWhere((p) => p.id == projectId);
       if (index != -1) {
-        _projects[index] = updatedProject;
-        _selectedProject = updatedProject;
+        final withUpload = _withUploadDate(updatedProject);
+        _projects[index] = withUpload;
+        _selectedProject = withUpload;
         notifyListeners();
       }
     } catch (e) {
@@ -188,6 +306,7 @@ class ProjectProvider with ChangeNotifier {
     try {
       await _projectService.deleteProject(projectId);
       _projects.removeWhere((p) => p.id == projectId);
+      _lastUploadById.remove(projectId);
       if (_selectedProject?.id == projectId) {
         _selectedProject = null;
       }

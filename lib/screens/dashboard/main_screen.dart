@@ -70,6 +70,7 @@ class _MainScreenState extends State<MainScreen> {
     return Stack(
       children: [
         Scaffold(
+          backgroundColor: Theme.of(context).scaffoldBackgroundColor,
           // IndexedStack menjaga semua screen tetap hidup (tidak di-dispose),
           // tapi screen berat hanya di-build setelah tab pernah dikunjungi
           // untuk menghindari crash saat pertama kali masuk MainScreen.
@@ -123,7 +124,7 @@ class _MainScreenState extends State<MainScreen> {
                 onPressed: () => _onItemTapped(2),
                 backgroundColor: _selectedIndex == 2
                     ? AppTheme.primaryColor
-                    : Colors.white,
+                    : context.colors.surface,
                 elevation: 4.0,
                 shape: const CircleBorder(),
                 child: Icon(
@@ -139,7 +140,9 @@ class _MainScreenState extends State<MainScreen> {
           floatingActionButtonLocation:
               FloatingActionButtonLocation.centerDocked,
           bottomNavigationBar: BottomAppBar(
-            color: Colors.white,
+            color:
+                Theme.of(context).bottomNavigationBarTheme.backgroundColor ??
+                context.colors.surface,
             shape: const CircularNotchedRectangle(),
             notchMargin: 8.0,
             child: SizedBox(
@@ -207,7 +210,7 @@ class _MainScreenState extends State<MainScreen> {
     final isSelected = _selectedIndex == index;
     final color = isSelected
         ? AppTheme.primaryColor
-        : AppTheme.unselectedIconColor;
+        : context.colors.textMuted;
 
     return InkWell(
       onTap: () => _onItemTapped(index),

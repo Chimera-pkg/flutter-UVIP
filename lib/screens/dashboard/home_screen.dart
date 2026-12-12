@@ -8,6 +8,8 @@ import 'package:uvip/providers/project_provider.dart';
 import 'package:uvip/providers/map_provider.dart';
 import 'package:uvip/screens/project/project_list_screen.dart';
 import 'package:uvip/screens/upload/upload_screen.dart';
+import 'package:uvip/providers/theme_provider.dart';
+import 'package:uvip/widgets/common/brand_logo.dart';
 import 'package:uvip/widgets/summary_card.dart';
 import 'package:uvip/widgets/survey_item_tile.dart';
 import 'package:uvip/widgets/common/section_header.dart';
@@ -49,7 +51,7 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppTheme.backgroundColor,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       body: SafeArea(
         child: Consumer3<HomeProvider, AuthProvider, ProjectProvider>(
           builder: (context, provider, authProvider, projectProvider, child) {
@@ -84,7 +86,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             style: Theme.of(context).textTheme.headlineSmall
                                 ?.copyWith(
                                   fontWeight: FontWeight.bold,
-                                  color: Colors.black,
+                                  color: context.colors.textPrimary,
                                 ),
                           ),
                           const SizedBox(height: 4),
@@ -110,12 +112,18 @@ class _HomeScreenState extends State<HomeScreen> {
                           vertical: 10.0,
                         ),
                         decoration: BoxDecoration(
-                          color: Colors.white,
+                          color: context.colors.surface,
                           borderRadius: BorderRadius.circular(16.0),
-                          border: Border.all(color: Colors.grey.shade200),
+                          border: Border.all(color: context.colors.borderSubtle),
                           boxShadow: [
                             BoxShadow(
-                              color: Colors.black.withValues(alpha: 0.03),
+                              color: Colors.black.withValues(
+                                alpha:
+                                    Theme.of(context).brightness ==
+                                        Brightness.dark
+                                    ? 0.4
+                                    : 0.03,
+                              ),
                               blurRadius: 8,
                               offset: const Offset(0, 2),
                             ),
@@ -128,17 +136,17 @@ class _HomeScreenState extends State<HomeScreen> {
                               'Rata-rata UVI',
                               style: Theme.of(context).textTheme.bodyMedium
                                   ?.copyWith(
-                                    color: Colors.black54,
+                                    color: context.colors.textSecondary,
                                     fontWeight: FontWeight.w500,
                                   ),
                             ),
                             const SizedBox(width: 10),
                             Text(
                               provider.rataRataUvi,
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 22,
                                 fontWeight: FontWeight.bold,
-                                color: Colors.black87,
+                                color: context.colors.textPrimary,
                               ),
                             ),
                             const SizedBox(width: 10),
@@ -347,12 +355,30 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Widget _buildHeader(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final themeProvider = Provider.of<ThemeProvider>(context);
+
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 12),
-      child: Image.asset(
-        'assets/icon/app_logo.png',
-        height: 100,
-        // fit: BoxFit.contain,
+      padding: const EdgeInsets.fromLTRB(12, 4, 12, 0),
+      child: Row(
+        children: [
+          BrandLogo(width: 168, dark: isDark),
+          const Spacer(),
+          IconButton(
+            onPressed: () => themeProvider.toggleFrom(
+              Theme.of(context).brightness,
+            ),
+            tooltip: isDark ? 'Mode terang' : 'Mode gelap',
+            style: IconButton.styleFrom(
+              backgroundColor: context.colors.surfaceAlt,
+              foregroundColor: context.colors.textPrimary,
+              side: BorderSide(color: context.colors.borderSubtle),
+            ),
+            icon: Icon(
+              isDark ? Icons.light_mode_outlined : Icons.dark_mode_outlined,
+            ),
+          ),
+        ],
       ),
     );
   }

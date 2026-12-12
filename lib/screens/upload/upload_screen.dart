@@ -199,9 +199,12 @@ class _UploadScreenState extends State<UploadScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(false),
-            child: const Text(
+            child: Text(
               'Batal',
-              style: TextStyle(color: Colors.grey, fontWeight: FontWeight.bold),
+              style: TextStyle(
+                color: ctx.colors.textSecondary,
+                fontWeight: FontWeight.bold,
+              ),
             ),
           ),
           ElevatedButton(
@@ -298,9 +301,12 @@ class _UploadScreenState extends State<UploadScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(false),
-            child: const Text(
+            child: Text(
               'Batal',
-              style: TextStyle(color: Colors.grey, fontWeight: FontWeight.bold),
+              style: TextStyle(
+                color: ctx.colors.textSecondary,
+                fontWeight: FontWeight.bold,
+              ),
             ),
           ),
           ElevatedButton(
@@ -422,7 +428,7 @@ class _UploadScreenState extends State<UploadScreen> {
 
     showModalBottomSheet(
       context: context,
-      backgroundColor: Colors.white,
+      backgroundColor: context.colors.surface,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
@@ -438,12 +444,15 @@ class _UploadScreenState extends State<UploadScreen> {
                   height: 4,
                   margin: const EdgeInsets.only(bottom: 14),
                   decoration: BoxDecoration(
-                    color: Colors.grey[300],
+                    color: context.colors.borderSubtle,
                     borderRadius: BorderRadius.circular(2),
                   ),
                 ),
-                const Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+                Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 20,
+                    vertical: 8,
+                  ),
                   child: Row(
                     children: [
                       Text(
@@ -451,7 +460,7 @@ class _UploadScreenState extends State<UploadScreen> {
                         style: TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.bold,
-                          color: Color(0xFF0F172A),
+                          color: sheetContext.colors.textPrimary,
                         ),
                       ),
                     ],
@@ -478,7 +487,7 @@ class _UploadScreenState extends State<UploadScreen> {
                                 : Icons.folder_outlined,
                             color: isSelected
                                 ? AppTheme.primaryColor
-                                : Colors.grey,
+                                : sheetContext.colors.textMuted,
                           ),
                           title: Text(
                             p.name,
@@ -488,7 +497,7 @@ class _UploadScreenState extends State<UploadScreen> {
                                   : FontWeight.w500,
                               color: isSelected
                                   ? AppTheme.primaryColor
-                                  : Colors.black87,
+                                  : sheetContext.colors.textPrimary,
                             ),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
@@ -497,7 +506,7 @@ class _UploadScreenState extends State<UploadScreen> {
                             '${p.photoCount} Foto, ${p.videoCount} Video',
                             style: TextStyle(
                               fontSize: 12,
-                              color: Colors.grey.shade600,
+                              color: sheetContext.colors.textSecondary,
                             ),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
@@ -536,7 +545,7 @@ class _UploadScreenState extends State<UploadScreen> {
   ) async {
     final action = await showModalBottomSheet<String>(
       context: context,
-      backgroundColor: Colors.white,
+      backgroundColor: context.colors.surface,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
@@ -552,7 +561,7 @@ class _UploadScreenState extends State<UploadScreen> {
                   height: 4,
                   margin: const EdgeInsets.only(bottom: 14),
                   decoration: BoxDecoration(
-                    color: Colors.grey[300],
+                    color: context.colors.borderSubtle,
                     borderRadius: BorderRadius.circular(2),
                   ),
                 ),
@@ -581,9 +590,9 @@ class _UploadScreenState extends State<UploadScreen> {
                 ),
                 const Divider(),
                 ListTile(
-                  leading: const Icon(
+                  leading: Icon(
                     Icons.remove_red_eye_outlined,
-                    color: Color(0xFF03182C),
+                    color: modalContext.colors.textPrimary,
                   ),
                   title: const Text(
                     'Lihat Detail Analisis',
@@ -592,9 +601,9 @@ class _UploadScreenState extends State<UploadScreen> {
                   onTap: () => Navigator.pop(modalContext, 'detail'),
                 ),
                 ListTile(
-                  leading: const Icon(
+                  leading: Icon(
                     Icons.fullscreen,
-                    color: Color(0xFF03182C),
+                    color: modalContext.colors.textPrimary,
                   ),
                   title: const Text(
                     'Pratinjau Foto',
@@ -640,7 +649,7 @@ class _UploadScreenState extends State<UploadScreen> {
   ) async {
     final action = await showModalBottomSheet<String>(
       context: context,
-      backgroundColor: Colors.white,
+      backgroundColor: context.colors.surface,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
@@ -656,7 +665,7 @@ class _UploadScreenState extends State<UploadScreen> {
                   height: 4,
                   margin: const EdgeInsets.only(bottom: 14),
                   decoration: BoxDecoration(
-                    color: Colors.grey[300],
+                    color: context.colors.borderSubtle,
                     borderRadius: BorderRadius.circular(2),
                   ),
                 ),
@@ -685,9 +694,9 @@ class _UploadScreenState extends State<UploadScreen> {
                 ),
                 const Divider(),
                 ListTile(
-                  leading: const Icon(
+                  leading: Icon(
                     Icons.remove_red_eye_outlined,
-                    color: Color(0xFF03182C),
+                    color: modalContext.colors.textPrimary,
                   ),
                   title: const Text(
                     'Lihat Detail Analisis',
@@ -696,9 +705,9 @@ class _UploadScreenState extends State<UploadScreen> {
                   onTap: () => Navigator.pop(modalContext, 'detail'),
                 ),
                 ListTile(
-                  leading: const Icon(
+                  leading: Icon(
                     Icons.play_circle_outline,
-                    color: Color(0xFF03182C),
+                    color: modalContext.colors.textPrimary,
                   ),
                   title: const Text(
                     'Putar Video',
@@ -757,24 +766,24 @@ class _UploadScreenState extends State<UploadScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: context.colors.surface,
         surfaceTintColor: Colors.transparent,
         scrolledUnderElevation: 0,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(
+          icon: Icon(
             Icons.arrow_back_ios_new,
-            color: Colors.black,
+            color: context.colors.textPrimary,
             size: 20,
           ),
           onPressed: () => Navigator.pop(context),
         ),
-        title: const Text(
+        title: Text(
           'Galeri Proyek',
           style: TextStyle(
-            color: Colors.black,
+            color: context.colors.textPrimary,
             fontSize: 18,
             fontWeight: FontWeight.bold,
           ),
@@ -784,7 +793,7 @@ class _UploadScreenState extends State<UploadScreen> {
           IconButton(
             icon: Icon(
               _isGridView ? Icons.format_list_bulleted : Icons.grid_view,
-              color: Colors.black,
+              color: context.colors.textPrimary,
               size: 24,
             ),
             onPressed: () {
@@ -857,10 +866,10 @@ class _UploadScreenState extends State<UploadScreen> {
                         vertical: 14.0,
                       ),
                       decoration: BoxDecoration(
-                        color: Colors.white,
+                        color: context.colors.surface,
                         borderRadius: BorderRadius.circular(12),
                         border: Border.all(
-                          color: Colors.grey.shade300,
+                          color: context.colors.borderSubtle,
                           width: 1,
                         ),
                       ),
@@ -869,18 +878,18 @@ class _UploadScreenState extends State<UploadScreen> {
                           Expanded(
                             child: Text(
                               projectName,
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 16,
                                 fontWeight: FontWeight.bold,
-                                color: Color(0xFF0F172A),
+                                color: context.colors.textPrimary,
                               ),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                             ),
                           ),
-                          const Icon(
+                          Icon(
                             Icons.keyboard_arrow_down,
-                            color: Color(0xFF0F172A),
+                            color: context.colors.textPrimary,
                             size: 24,
                           ),
                         ],
@@ -896,10 +905,10 @@ class _UploadScreenState extends State<UploadScreen> {
                       Expanded(
                         child: Text(
                           '$photoCount Foto, $videoCount Video',
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 13,
                             fontWeight: FontWeight.normal,
-                            color: Color(0xFF6B7280),
+                            color: context.colors.textSecondary,
                           ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
@@ -916,7 +925,7 @@ class _UploadScreenState extends State<UploadScreen> {
                       // Capsule Tab Switcher (Foto vs Video)
                       Container(
                         decoration: BoxDecoration(
-                          color: const Color(0xFFF3F4F6),
+                          color: context.colors.surfaceAlt,
                           borderRadius: BorderRadius.circular(24),
                         ),
                         padding: const EdgeInsets.all(4),
@@ -941,7 +950,7 @@ class _UploadScreenState extends State<UploadScreen> {
                                   style: TextStyle(
                                     color: _currentTab == 0
                                         ? Colors.white
-                                        : const Color(0xFF0F172A),
+                                        : context.colors.textPrimary,
                                     fontWeight: FontWeight.bold,
                                     fontSize: 14,
                                   ),
@@ -967,7 +976,7 @@ class _UploadScreenState extends State<UploadScreen> {
                                   style: TextStyle(
                                     color: _currentTab == 1
                                         ? Colors.white
-                                        : const Color(0xFF0F172A),
+                                        : context.colors.textPrimary,
                                     fontWeight: FontWeight.bold,
                                     fontSize: 14,
                                   ),
@@ -980,9 +989,9 @@ class _UploadScreenState extends State<UploadScreen> {
 
                       // refresh button
                       IconButton(
-                        icon: const Icon(
+                        icon: Icon(
                           Icons.refresh,
-                          color: Colors.black,
+                          color: context.colors.textPrimary,
                           size: 24,
                         ),
                         onPressed: () async {
@@ -1002,9 +1011,9 @@ class _UploadScreenState extends State<UploadScreen> {
                     Container(
                       padding: const EdgeInsets.all(12),
                       decoration: BoxDecoration(
-                        color: const Color(0xFF03182C).withValues(alpha: 0.05),
+                        color: context.colors.surfaceAlt,
                         borderRadius: BorderRadius.circular(12),
-                        border: Border.all(color: Colors.grey.shade300),
+                        border: Border.all(color: context.colors.borderSubtle),
                       ),
                       child: Row(
                         children: [
@@ -1029,7 +1038,7 @@ class _UploadScreenState extends State<UploadScreen> {
                                         ? provider.uploadProgress
                                         : null,
                                     minHeight: 6,
-                                    backgroundColor: Colors.grey[200],
+                                    backgroundColor: context.colors.borderSubtle,
                                     valueColor:
                                         const AlwaysStoppedAnimation<Color>(
                                           Color(0xFF02BDDB),
@@ -1125,13 +1134,13 @@ class _UploadScreenState extends State<UploadScreen> {
                   ? Icons.photo_library_outlined
                   : Icons.video_collection_outlined,
               size: 56,
-              color: Colors.grey.shade400,
+              color: context.colors.textMuted,
             ),
             const SizedBox(height: 12),
             Text(
               message,
               style: TextStyle(
-                color: Colors.grey.shade600,
+                color: context.colors.textSecondary,
                 fontSize: 14,
                 fontWeight: FontWeight.w500,
               ),
@@ -1207,19 +1216,19 @@ class _UploadScreenState extends State<UploadScreen> {
             // Top: Icon + File Name + More Icon
             Row(
               children: [
-                const Icon(
+                Icon(
                   Icons.image_outlined,
                   size: 18,
-                  color: Color(0xFF03182C),
+                  color: context.colors.textPrimary,
                 ),
                 const SizedBox(width: 6),
                 Expanded(
                   child: Text(
                     fileName,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
-                      color: Color(0xFF0F172A),
+                      color: context.colors.textPrimary,
                     ),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
@@ -1227,12 +1236,12 @@ class _UploadScreenState extends State<UploadScreen> {
                 ),
                 GestureDetector(
                   onTap: () => _showPhotoOptions(context, photo),
-                  child: const Padding(
-                    padding: EdgeInsets.only(left: 4.0),
+                  child: Padding(
+                    padding: const EdgeInsets.only(left: 4.0),
                     child: Icon(
                       Icons.more_horiz,
                       size: 18,
-                      color: Color(0xFF64748B),
+                      color: context.colors.textSecondary,
                     ),
                   ),
                 ),
@@ -1251,17 +1260,17 @@ class _UploadScreenState extends State<UploadScreen> {
                     children: [
                       Container(
                         width: double.infinity,
-                        color: const Color(0xFFE2E8F0),
+                        color: context.colors.surfaceAlt,
                         child: Image.network(
                           fullUrl,
                           fit: BoxFit.cover,
                           errorBuilder: (context, error, stackTrace) =>
                               Container(
-                                color: const Color(0xFFF1F5F9),
-                                child: const Center(
+                                color: context.colors.surfaceAlt,
+                                child: Center(
                                   child: Icon(
                                     Icons.streetview,
-                                    color: Color(0xFF94A3B8),
+                                    color: context.colors.textMuted,
                                     size: 28,
                                   ),
                                 ),
@@ -1319,10 +1328,10 @@ class _UploadScreenState extends State<UploadScreen> {
                         photo.streetName!.trim().isNotEmpty)
                     ? photo.streetName!
                     : "-",
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.bold,
-                  color: Color(0xFF0F172A),
+                  color: context.colors.textPrimary,
                 ),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
@@ -1374,7 +1383,10 @@ class _UploadScreenState extends State<UploadScreen> {
                 child: OutlinedButton(
                   onPressed: () {},
                   style: OutlinedButton.styleFrom(
-                    side: BorderSide(color: Colors.grey.shade200, width: 1.2),
+                    side: BorderSide(
+                      color: context.colors.borderSubtle,
+                      width: 1.2,
+                    ),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(8),
                     ),
@@ -1383,7 +1395,7 @@ class _UploadScreenState extends State<UploadScreen> {
                   child: Text(
                     photo.processingStatus,
                     style: TextStyle(
-                      color: Colors.grey[200],
+                      color: context.colors.textMuted,
                       fontSize: 13,
                       fontWeight: FontWeight.w600,
                     ),
@@ -1442,9 +1454,9 @@ class _UploadScreenState extends State<UploadScreen> {
           margin: const EdgeInsets.only(bottom: 14),
           padding: const EdgeInsets.all(10),
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: context.colors.surface,
             borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: Colors.grey.shade200),
+            border: Border.all(color: context.colors.borderSubtle),
           ),
           child: Row(
             children: [
@@ -1463,10 +1475,10 @@ class _UploadScreenState extends State<UploadScreen> {
                           fit: BoxFit.cover,
                           errorBuilder: (context, error, stackTrace) =>
                               Container(
-                                color: const Color(0xFFF1F5F9),
-                                child: const Icon(
+                                color: context.colors.surfaceAlt,
+                                child: Icon(
                                   Icons.streetview,
-                                  color: Color(0xFF94A3B8),
+                                  color: context.colors.textMuted,
                                 ),
                               ),
                         ),
@@ -1528,9 +1540,9 @@ class _UploadScreenState extends State<UploadScreen> {
                               photo.streetName!.trim().isNotEmpty)
                           ? photo.streetName!
                           : "-",
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 12,
-                        color: Color(0xFF6B7280),
+                        color: context.colors.textSecondary,
                       ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -1569,7 +1581,10 @@ class _UploadScreenState extends State<UploadScreen> {
                 OutlinedButton(
                   onPressed: () {},
                   style: OutlinedButton.styleFrom(
-                    side: BorderSide(color: Colors.grey.shade200, width: 1.2),
+                    side: BorderSide(
+                      color: context.colors.borderSubtle,
+                      width: 1.2,
+                    ),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(8),
                     ),
@@ -1578,7 +1593,7 @@ class _UploadScreenState extends State<UploadScreen> {
                   child: Text(
                     photo.processingStatus,
                     style: TextStyle(
-                      color: Colors.grey[200],
+                      color: context.colors.textMuted,
                       fontSize: 13,
                       fontWeight: FontWeight.w600,
                     ),
@@ -1588,12 +1603,12 @@ class _UploadScreenState extends State<UploadScreen> {
                 ),
               GestureDetector(
                 onTap: () => _showPhotoOptions(context, photo),
-                child: const Padding(
-                  padding: EdgeInsets.only(left: 6.0),
+                child: Padding(
+                  padding: const EdgeInsets.only(left: 6.0),
                   child: Icon(
                     Icons.more_vert,
                     size: 20,
-                    color: Color(0xFF64748B),
+                    color: context.colors.textSecondary,
                   ),
                 ),
               ),
@@ -1675,10 +1690,10 @@ class _UploadScreenState extends State<UploadScreen> {
                 Expanded(
                   child: Text(
                     fileName,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
-                      color: Color(0xFF0F172A),
+                      color: context.colors.textPrimary,
                     ),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
@@ -1686,12 +1701,12 @@ class _UploadScreenState extends State<UploadScreen> {
                 ),
                 GestureDetector(
                   onTap: () => _showVideoOptions(context, video),
-                  child: const Padding(
-                    padding: EdgeInsets.only(left: 4.0),
+                  child: Padding(
+                    padding: const EdgeInsets.only(left: 4.0),
                     child: Icon(
                       Icons.more_horiz,
                       size: 18,
-                      color: Color(0xFF64748B),
+                      color: context.colors.textSecondary,
                     ),
                   ),
                 ),
@@ -1711,7 +1726,7 @@ class _UploadScreenState extends State<UploadScreen> {
                     children: [
                       Container(
                         width: double.infinity,
-                        color: const Color(0xFFE2E8F0),
+                        color: context.colors.surfaceAlt,
                         child: VideoThumbnailWidget(videoUrl: fullUrl),
                       ),
                       if (video.prediction?.uviScore != null)
@@ -1765,10 +1780,10 @@ class _UploadScreenState extends State<UploadScreen> {
                         video.streetName!.trim().isNotEmpty)
                     ? video.streetName!
                     : "-",
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.bold,
-                  color: Color(0xFF0F172A),
+                  color: context.colors.textPrimary,
                 ),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
@@ -1821,7 +1836,10 @@ class _UploadScreenState extends State<UploadScreen> {
                 child: OutlinedButton(
                   onPressed: () {},
                   style: OutlinedButton.styleFrom(
-                    side: BorderSide(color: Colors.grey.shade200, width: 1.2),
+                    side: BorderSide(
+                      color: context.colors.borderSubtle,
+                      width: 1.2,
+                    ),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(8),
                     ),
@@ -1830,7 +1848,7 @@ class _UploadScreenState extends State<UploadScreen> {
                   child: Text(
                     video.processingStatus,
                     style: TextStyle(
-                      color: Colors.grey[200],
+                      color: context.colors.textMuted,
                       fontSize: 13,
                       fontWeight: FontWeight.w600,
                     ),
@@ -1889,9 +1907,9 @@ class _UploadScreenState extends State<UploadScreen> {
           margin: const EdgeInsets.only(bottom: 14),
           padding: const EdgeInsets.all(10),
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: context.colors.surface,
             borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: Colors.grey.shade200),
+            border: Border.all(color: context.colors.borderSubtle),
           ),
           child: Row(
             children: [
@@ -1965,9 +1983,9 @@ class _UploadScreenState extends State<UploadScreen> {
                               video.streetName!.trim().isNotEmpty)
                           ? video.streetName!
                           : "-",
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 12,
-                        color: Color(0xFF6B7280),
+                        color: context.colors.textSecondary,
                       ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -2007,7 +2025,10 @@ class _UploadScreenState extends State<UploadScreen> {
                 OutlinedButton(
                   onPressed: () {},
                   style: OutlinedButton.styleFrom(
-                    side: BorderSide(color: Colors.grey.shade200, width: 1.2),
+                    side: BorderSide(
+                      color: context.colors.borderSubtle,
+                      width: 1.2,
+                    ),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(8),
                     ),
@@ -2016,7 +2037,7 @@ class _UploadScreenState extends State<UploadScreen> {
                   child: Text(
                     video.processingStatus,
                     style: TextStyle(
-                      color: Colors.grey[200],
+                      color: context.colors.textMuted,
                       fontSize: 13,
                       fontWeight: FontWeight.w600,
                     ),
@@ -2026,12 +2047,12 @@ class _UploadScreenState extends State<UploadScreen> {
                 ),
               GestureDetector(
                 onTap: () => _showVideoOptions(context, video),
-                child: const Padding(
-                  padding: EdgeInsets.only(left: 6.0),
+                child: Padding(
+                  padding: const EdgeInsets.only(left: 6.0),
                   child: Icon(
                     Icons.more_vert,
                     size: 20,
-                    color: Color(0xFF64748B),
+                    color: context.colors.textSecondary,
                   ),
                 ),
               ),

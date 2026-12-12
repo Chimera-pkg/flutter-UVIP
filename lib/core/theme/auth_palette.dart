@@ -89,9 +89,8 @@ class AuthPalette {
     error: Color(0xFFFF8A80),
   );
 
-  /// Dark navy mengikuti preferensi system saat halaman auth dibuka.
+  /// Mengikuti tema aplikasi (ThemeMode), bukan hanya brightness sistem,
+  /// agar toggle dark mode di homepage berlaku juga di halaman auth.
   static AuthPalette of(BuildContext context) =>
-      MediaQuery.platformBrightnessOf(context) == Brightness.dark
-          ? darkNavy
-          : light;
+      Theme.of(context).brightness == Brightness.dark ? darkNavy : light;
 }

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:video_player/video_player.dart';
+import 'package:uvip/core/theme/app_theme.dart';
 
 class VideoThumbnailWidget extends StatefulWidget {
   final String videoUrl;
@@ -109,11 +110,11 @@ class _VideoThumbnailWidgetState extends State<VideoThumbnailWidget> {
   Widget build(BuildContext context) {
     if (_hasError) {
       return Container(
-        color: const Color(0xFFF1F5F9),
+        color: context.colors.surfaceAlt,
         child: Center(
           child: Icon(
             Icons.videocam_outlined,
-            color: const Color(0xFF94A3B8),
+            color: context.colors.textMuted,
             size: widget.isSmall ? 22 : 28,
           ),
         ),
@@ -122,14 +123,14 @@ class _VideoThumbnailWidgetState extends State<VideoThumbnailWidget> {
 
     if (!_isInitialized || _controller == null) {
       return Container(
-        color: const Color(0xFFE2E8F0),
+        color: context.colors.surfaceAlt,
         child: Center(
           child: SizedBox(
             width: widget.isSmall ? 16 : 20,
             height: widget.isSmall ? 16 : 20,
-            child: const CircularProgressIndicator(
+            child: CircularProgressIndicator(
               strokeWidth: 2,
-              color: Color(0xFF94A3B8),
+              color: context.colors.textMuted,
             ),
           ),
         ),
