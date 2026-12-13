@@ -143,54 +143,44 @@ class _MainScreenState extends State<MainScreen> {
             color:
                 Theme.of(context).bottomNavigationBarTheme.backgroundColor ??
                 context.colors.surface,
+            padding: EdgeInsets.zero,
+            height: 64,
             shape: const CircularNotchedRectangle(),
-            notchMargin: 8.0,
-            child: SizedBox(
-              height: 60.0,
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: <Widget>[
-                  // Left Side Tabs
-                  Expanded(
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                      children: [
-                        _buildTabItem(
-                          index: 0,
-                          icon: Icons.home_outlined,
-                          label: 'Home',
-                        ),
-                        _buildTabItem(
-                          index: 1,
-                          icon: Icons.location_on_outlined,
-                          label: 'Map',
-                        ),
-                      ],
-                    ),
+            notchMargin: 10,
+            child: Row(
+              children: [
+                Expanded(
+                  child: _buildTabItem(
+                    index: 0,
+                    icon: Icons.home_outlined,
+                    label: 'Home',
                   ),
-                  // Space for the floating action button
-                  const SizedBox(width: 48.0),
-                  // Right Side Tabs
-                  Expanded(
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                      children: [
-                        _buildTabItem(
-                          index: 3,
-                          icon: Icons.cloud_upload_outlined,
-                          label: 'Projects',
-                        ),
-                        _buildTabItem(
-                          index: 4,
-                          icon: Icons.person_outline,
-                          label: 'Profile',
-                        ),
-                      ],
-                    ),
+                ),
+                Expanded(
+                  child: _buildTabItem(
+                    index: 1,
+                    icon: Icons.location_on_outlined,
+                    label: 'Map',
                   ),
-                ],
-              ),
-            ), // closes SizedBox
+                ),
+                // Slot FAB (centerDocked) dengan lebar 1 tab agar simetris.
+                const Expanded(child: SizedBox.shrink()),
+                Expanded(
+                  child: _buildTabItem(
+                    index: 3,
+                    icon: Icons.cloud_upload_outlined,
+                    label: 'Projects',
+                  ),
+                ),
+                Expanded(
+                  child: _buildTabItem(
+                    index: 4,
+                    icon: Icons.person_outline,
+                    label: 'Profile',
+                  ),
+                ),
+              ],
+            ),
           ), // closes BottomAppBar
         ), // closes Scaffold
         if (authProvider.isFetchingMe)
@@ -212,23 +202,26 @@ class _MainScreenState extends State<MainScreen> {
         ? AppTheme.primaryColor
         : context.colors.textMuted;
 
-    return InkWell(
-      onTap: () => _onItemTapped(index),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(icon, color: color, size: 28),
-          const SizedBox(height: 4),
-          Text(
-            label,
-            style: TextStyle(
-              color: color,
-              fontSize: 12,
-              fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
+    return SizedBox.expand(
+      child: InkWell(
+        onTap: () => _onItemTapped(index),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(icon, color: color, size: 26),
+            const SizedBox(height: 4),
+            Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                color: color,
+                fontSize: 11,
+                fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

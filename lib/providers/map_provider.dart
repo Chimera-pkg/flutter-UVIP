@@ -23,6 +23,8 @@ class MapProvider with ChangeNotifier {
   String locationName = 'Klojen, Malang';
   bool isLocationLoaded = false;
   bool isLoadingLocation = false;
+  String? _locationError;
+  String? get locationError => _locationError;
 
   // Street Photo Locations from API
   List<StreetPhotoLocationModel> _photoLocations = [];
@@ -65,9 +67,14 @@ class MapProvider with ChangeNotifier {
     if (isLoadingLocation) return;
     isLoadingLocation = true;
 
+    _locationError = null;
+
     try {
       bool serviceEnabled = await Geolocator.isLocationServiceEnabled();
       if (!serviceEnabled) {
+        _locationError =
+            'Layanan lokasi tidak aktif. Aktifkan GPS untuk melihat posisi Anda.';
+        notifyListeners();
         isLoadingLocation = false;
         return;
       }
@@ -76,12 +83,17 @@ class MapProvider with ChangeNotifier {
       if (permission == LocationPermission.denied) {
         permission = await Geolocator.requestPermission();
         if (permission == LocationPermission.denied) {
+          _locationError = 'Izin lokasi ditolak.';
+          notifyListeners();
           isLoadingLocation = false;
           return;
         }
       }
 
       if (permission == LocationPermission.deniedForever) {
+        _locationError =
+            'Izin lokasi ditolak permanen. Buka pengaturan aplikasi untuk mengizinkan.';
+        notifyListeners();
         isLoadingLocation = false;
         return;
       }
@@ -121,11 +133,15 @@ class MapProvider with ChangeNotifier {
       isLocationLoaded = true;
       notifyListeners();
     } catch (e) {
+      _locationError = 'Gagal mengambil lokasi: $e';
       debugPrint('Error determinePosition: $e');
     } finally {
       isLoadingLocation = false;
     }
   }
+
+  /// Membuka pengaturan izin aplikasi (dipakai saat izin lokasi ditolak).
+  Future<void> openLocationSettings() => Geolocator.openAppSettings();
 
   Future<void> fetchPhotoLocations({String? projectId}) async {
     _isLoadingLocations = true;

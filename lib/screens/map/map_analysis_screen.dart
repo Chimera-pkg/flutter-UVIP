@@ -4,6 +4,7 @@ import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:provider/provider.dart';
+import 'package:uvip/core/config/map_tiles.dart';
 import 'package:uvip/core/theme/app_theme.dart';
 import 'package:uvip/models/street_photo_location_model.dart';
 import 'package:uvip/models/street_photo_model.dart';
@@ -125,22 +126,25 @@ class _MapAnalysisScreenState extends State<MapAnalysisScreen> {
                             children: [
                               TileLayer(
                                 key: ValueKey(
-                                  _isSatellite
-                                      ? 'satellite'
-                                      : Theme.of(context).brightness ==
-                                              Brightness.dark
-                                          ? 'streets-dark'
-                                          : 'streets',
+                                  '${_isSatellite ? 'satellite' : 'streets'}-${Theme.of(context).brightness.name}',
                                 ),
-                                urlTemplate: _isSatellite
-                                    ? 'https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}'
-                                    : Theme.of(context).brightness ==
-                                            Brightness.dark
-                                        ? 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png'
-                                        : 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-                                subdomains: const ['a', 'b', 'c', 'd'],
+                                urlTemplate: MapTiles.url(
+                                  satellite: _isSatellite,
+                                  brightness: Theme.of(context).brightness,
+                                ),
+                                subdomains: MapTiles.subdomains,
                                 userAgentPackageName: 'com.example.uvip',
                                 maxZoom: 19,
+                              ),
+                              RichAttributionWidget(
+                                showFlutterMapAttribution: false,
+                                attributions: [
+                                  TextSourceAttribution(
+                                    MapTiles.attribution(
+                                      satellite: _isSatellite,
+                                    ),
+                                  ),
+                                ],
                               ),
                               MarkerLayer(
                                 markers: [
@@ -258,6 +262,57 @@ class _MapAnalysisScreenState extends State<MapAnalysisScreen> {
                                       ),
                                     ),
                                   ],
+                                ),
+                              ),
+                            ),
+                          // Pesan error lokasi / titik foto + aksi coba lagi
+                          if (provider.locationError != null ||
+                              provider.locationsError != null)
+                            Positioned(
+                              left: 12,
+                              right: 12,
+                              bottom: 12,
+                              child: Material(
+                                color: context.colors.surface,
+                                elevation: 3,
+                                borderRadius: BorderRadius.circular(12),
+                                child: Padding(
+                                  padding: const EdgeInsets.fromLTRB(
+                                    12,
+                                    8,
+                                    8,
+                                    8,
+                                  ),
+                                  child: Row(
+                                    children: [
+                                      Icon(
+                                        Icons.warning_amber_rounded,
+                                        color: context.colors.warning,
+                                        size: 18,
+                                      ),
+                                      const SizedBox(width: 8),
+                                      Expanded(
+                                        child: Text(
+                                          provider.locationError ??
+                                              provider.locationsError!,
+                                          style: TextStyle(
+                                            fontSize: 12,
+                                            color: context.colors.textPrimary,
+                                          ),
+                                        ),
+                                      ),
+                                      TextButton(
+                                        onPressed: () {
+                                          provider.determinePosition();
+                                          provider.fetchPhotoLocations();
+                                        },
+                                        child: const Text(
+                                          'Coba lagi',
+                                          style: TextStyle(fontSize: 12),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
                                 ),
                               ),
                             ),
