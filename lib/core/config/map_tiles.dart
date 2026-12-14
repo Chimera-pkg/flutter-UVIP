@@ -1,9 +1,8 @@
-import 'package:flutter/material.dart';
-
 /// Sumber tile peta.
 ///
-/// Default memakai penyedia tanpa API key (CARTO / Esri). Jika ingin memakai
-/// MapTiler (lebih stabil untuk produksi), jalankan app dengan:
+/// Sengaja memakai penyedia yang **sama untuk mode terang dan gelap** supaya
+/// perilaku peta konsisten. Default tanpa API key: OpenStreetMap (jalan) dan
+/// Esri World Imagery (satelit). Jika ingin MapTiler, jalankan app dengan:
 ///
 /// `flutter run --dart-define=MAPTILER_KEY=<api-key>`
 class MapTiles {
@@ -12,21 +11,12 @@ class MapTiles {
   static const String mapTilerKey = String.fromEnvironment('MAPTILER_KEY');
 
   static const String osm = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
-  static const String cartoLight =
-      'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png';
-  static const String cartoDark =
-      'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png';
   static const String esriSatellite =
       'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
 
-  static const List<String> subdomains = ['a', 'b', 'c', 'd'];
-
   static bool get hasApiKey => mapTilerKey.isNotEmpty;
 
-  static String url({
-    required bool satellite,
-    required Brightness brightness,
-  }) {
+  static String url({required bool satellite}) {
     if (satellite) {
       if (hasApiKey) {
         return 'https://api.maptiler.com/tiles/satellite-v2/{z}/{x}/{y}.jpg?key=$mapTilerKey';
@@ -35,12 +25,9 @@ class MapTiles {
     }
 
     if (hasApiKey) {
-      final style =
-          brightness == Brightness.dark ? 'dataviz-dark' : 'streets-v2';
-      return 'https://api.maptiler.com/maps/$style/256/{z}/{x}/{y}.png?key=$mapTilerKey';
+      return 'https://api.maptiler.com/maps/streets-v2/256/{z}/{x}/{y}.png?key=$mapTilerKey';
     }
-
-    return brightness == Brightness.dark ? cartoDark : cartoLight;
+    return osm;
   }
 
   static String attribution({required bool satellite}) {
@@ -49,6 +36,8 @@ class MapTiles {
           ? '© MapTiler · © Esri'
           : 'Imagery © Esri, Maxar, Earthstar Geographics';
     }
-    return '© OpenStreetMap contributors · © CARTO';
+    return hasApiKey
+        ? '© MapTiler · © OpenStreetMap contributors'
+        : '© OpenStreetMap contributors';
   }
 }

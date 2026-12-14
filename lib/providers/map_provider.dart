@@ -36,6 +36,9 @@ class MapProvider with ChangeNotifier {
   String? _locationsError;
   String? get locationsError => _locationsError;
 
+  bool _locationsFetched = false;
+  bool get locationsFetched => _locationsFetched;
+
   // Selected Area Summary Data
   final String rataRataUvi = "7.68";
   final String surveyPoints = "64";
@@ -179,6 +182,7 @@ class MapProvider with ChangeNotifier {
       _locationsError = 'Terjadi kesalahan: $e';
       debugPrint('Error fetchPhotoLocations: $e');
     } finally {
+      _locationsFetched = true;
       _isLoadingLocations = false;
       notifyListeners();
     }

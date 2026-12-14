@@ -82,7 +82,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
               Expanded(
                 child: Center(
                   child: SingleChildScrollView(
-                    padding: const EdgeInsets.fromLTRB(24, 8, 24, 32),
+                    padding: const EdgeInsets.fromLTRB(24, 20, 24, 32),
                     child: ConstrainedBox(
                       constraints: const BoxConstraints(maxWidth: 420),
                       child: Form(
@@ -93,7 +93,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                             Align(
                               alignment: Alignment.center,
                               child: BrandLogo(
-                                width: 220,
+                                width: 240,
                                 dark: palette.dark,
                               ),
                             ),

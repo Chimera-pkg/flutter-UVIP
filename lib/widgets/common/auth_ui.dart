@@ -2,21 +2,27 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:uvip/core/theme/auth_palette.dart';
 
-/// Latar halaman auth: gradasi vertikal + tiga "blob" radial.
-///
-/// Posisi/ukuran mengikuti mockup: blob kanan-atas, kiri-bawah, kanan-bawah.
+/// Latar halaman auth: hero foto Kayutangan dengan gradasi halus ke kanvas
+/// light/dark serta aksen "blob" radial di bagian bawah.
 class AuthBackground extends StatelessWidget {
   const AuthBackground({
     super.key,
     required this.palette,
     required this.child,
+    this.showHero = true,
   });
+
+  static const String heroAsset = 'assets/auth_hero.jpg';
 
   final AuthPalette palette;
   final Widget child;
+  final bool showHero;
 
   @override
   Widget build(BuildContext context) {
+    final screenHeight = MediaQuery.sizeOf(context).height;
+    final heroHeight = (screenHeight * 0.42).clamp(240.0, 380.0);
+
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle(
         statusBarColor: Colors.transparent,
@@ -38,12 +44,50 @@ class AuthBackground extends StatelessWidget {
         child: Stack(
           fit: StackFit.expand,
           children: [
-            _Glow(
-              center: const Alignment(0.95, -1.05),
-              radius: 0.85,
-              color: palette.blobTopRight,
-              opacity: 1,
-            ),
+            if (showHero)
+              Positioned(
+                top: 0,
+                left: 0,
+                right: 0,
+                height: heroHeight,
+                child: IgnorePointer(
+                  child: Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      _HeroPhoto(dark: palette.dark),
+                      DecoratedBox(
+                        decoration: BoxDecoration(
+                          gradient: LinearGradient(
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
+                            colors: palette.dark
+                                ? [
+                                    const Color(0x6603182C),
+                                    const Color(0x33041E36),
+                                    palette.bgTop.withValues(alpha: 0.78),
+                                    palette.bgTop,
+                                  ]
+                                : [
+                                    const Color(0x33FFFFFF),
+                                    const Color(0x1AFFFFFF),
+                                    palette.bgTop.withValues(alpha: 0.78),
+                                    palette.bgTop,
+                                  ],
+                            stops: const [0.0, 0.32, 0.74, 1.0],
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            if (!showHero)
+              _Glow(
+                center: const Alignment(0.95, -1.05),
+                radius: 0.85,
+                color: palette.blobTopRight,
+                opacity: 1,
+              ),
             _Glow(
               center: const Alignment(-1.0, 1.05),
               radius: 0.95,
@@ -60,6 +104,32 @@ class AuthBackground extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+class _HeroPhoto extends StatelessWidget {
+  const _HeroPhoto({required this.dark});
+
+  final bool dark;
+
+  @override
+  Widget build(BuildContext context) {
+    final image = Image.asset(
+      AuthBackground.heroAsset,
+      fit: BoxFit.cover,
+      alignment: const Alignment(0.0, -0.35),
+      filterQuality: FilterQuality.medium,
+    );
+
+    if (!dark) return image;
+
+    return ColorFiltered(
+      colorFilter: ColorFilter.mode(
+        const Color(0xFF03182C).withValues(alpha: 0.50),
+        BlendMode.darken,
+      ),
+      child: image,
     );
   }
 }

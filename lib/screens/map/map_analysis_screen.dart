@@ -126,13 +126,11 @@ class _MapAnalysisScreenState extends State<MapAnalysisScreen> {
                             children: [
                               TileLayer(
                                 key: ValueKey(
-                                  '${_isSatellite ? 'satellite' : 'streets'}-${Theme.of(context).brightness.name}',
+                                  _isSatellite ? 'satellite' : 'streets',
                                 ),
                                 urlTemplate: MapTiles.url(
                                   satellite: _isSatellite,
-                                  brightness: Theme.of(context).brightness,
                                 ),
-                                subdomains: MapTiles.subdomains,
                                 userAgentPackageName: 'com.example.uvip',
                                 maxZoom: 19,
                               ),
@@ -309,6 +307,46 @@ class _MapAnalysisScreenState extends State<MapAnalysisScreen> {
                                         child: const Text(
                                           'Coba lagi',
                                           style: TextStyle(fontSize: 12),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            ),
+                          // Empty state: API sukses tetapi tidak ada titik
+                          if (provider.locationsFetched &&
+                              provider.photoLocations.isEmpty &&
+                              provider.locationError == null &&
+                              provider.locationsError == null)
+                            Positioned(
+                              left: 12,
+                              right: 12,
+                              bottom: 12,
+                              child: Material(
+                                color: context.colors.surface,
+                                elevation: 3,
+                                borderRadius: BorderRadius.circular(12),
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 12,
+                                    vertical: 10,
+                                  ),
+                                  child: Row(
+                                    children: [
+                                      Icon(
+                                        Icons.info_outline,
+                                        color: context.colors.textSecondary,
+                                        size: 18,
+                                      ),
+                                      const SizedBox(width: 8),
+                                      Expanded(
+                                        child: Text(
+                                          'Belum ada titik foto dengan koordinat untuk ditampilkan.',
+                                          style: TextStyle(
+                                            fontSize: 12,
+                                            color: context.colors.textPrimary,
+                                          ),
                                         ),
                                       ),
                                     ],

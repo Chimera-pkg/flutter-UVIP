@@ -64,7 +64,7 @@ class _LoginScreenState extends State<LoginScreen> {
         child: SafeArea(
           child: Center(
             child: SingleChildScrollView(
-              padding: const EdgeInsets.fromLTRB(24, 40, 24, 32),
+              padding: const EdgeInsets.fromLTRB(24, 64, 24, 32),
               child: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 420),
                 child: Form(
@@ -74,7 +74,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     children: [
                       Align(
                         alignment: Alignment.center,
-                        child: BrandLogo(width: 220, dark: palette.dark),
+                        child: BrandLogo(width: 240, dark: palette.dark),
                       ),
                       const SizedBox(height: 28),
                       Text(
