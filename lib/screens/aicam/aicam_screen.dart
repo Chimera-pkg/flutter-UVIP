@@ -41,6 +41,12 @@ class _AiCamScreenState extends State<AiCamScreen> with WidgetsBindingObserver {
   bool _isRecording = false;
   Timer? _recordingTimer;
 
+  // Camera zoom state
+  double _minZoom = 1.0;
+  double _maxZoom = 1.0;
+  double _currentZoom = 1.0;
+  double _baseZoom = 1.0;
+
   @override
   void initState() {
     super.initState();
@@ -163,6 +169,16 @@ class _AiCamScreenState extends State<AiCamScreen> with WidgetsBindingObserver {
           return;
         }
 
+        try {
+          _minZoom = await controller.getMinZoomLevel();
+          _maxZoom = await controller.getMaxZoomLevel();
+          _currentZoom = _minZoom.clamp(1.0, _maxZoom);
+        } catch (_) {
+          _minZoom = 1.0;
+          _maxZoom = 1.0;
+          _currentZoom = 1.0;
+        }
+
         setState(() {});
       }
     } catch (e) {
@@ -175,6 +191,19 @@ class _AiCamScreenState extends State<AiCamScreen> with WidgetsBindingObserver {
   void _stopTimer() {
     _timer?.cancel();
     _timer = null;
+  }
+
+  Future<void> _setZoom(double zoom) async {
+    final controller = _controller;
+    if (controller == null || !controller.value.isInitialized) return;
+    final clamped = zoom.clamp(_minZoom, _maxZoom);
+    if ((clamped - _currentZoom).abs() < 0.01) return;
+    setState(() => _currentZoom = clamped);
+    try {
+      await controller.setZoomLevel(clamped);
+    } catch (e) {
+      debugPrint('Error setting zoom: $e');
+    }
   }
 
   void _stopRecordingTimer() {
@@ -636,16 +665,24 @@ class _AiCamScreenState extends State<AiCamScreen> with WidgetsBindingObserver {
                           ? previewSize.height
                           : previewSize.width;
 
-                      return SizedBox(
-                        width: constraints.maxWidth,
-                        height: constraints.maxHeight,
-                        child: ClipRect(
-                          child: FittedBox(
-                            fit: BoxFit.cover,
-                            child: SizedBox(
-                              width: previewWidth,
-                              height: previewHeight,
-                              child: CameraPreview(_controller!),
+                      return GestureDetector(
+                        behavior: HitTestBehavior.opaque,
+                        onScaleStart: (_) => _baseZoom = _currentZoom,
+                        onScaleUpdate: (details) {
+                          if (_maxZoom <= _minZoom) return;
+                          _setZoom(_baseZoom * details.scale);
+                        },
+                        child: SizedBox(
+                          width: constraints.maxWidth,
+                          height: constraints.maxHeight,
+                          child: ClipRect(
+                            child: FittedBox(
+                              fit: BoxFit.cover,
+                              child: SizedBox(
+                                width: previewWidth,
+                                height: previewHeight,
+                                child: CameraPreview(_controller!),
+                              ),
                             ),
                           ),
                         ),

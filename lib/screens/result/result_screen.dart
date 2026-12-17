@@ -58,10 +58,7 @@ class _ResultScreenState extends State<ResultScreen> {
         elevation: 0,
         centerTitle: true,
         leading: IconButton(
-          icon: Icon(
-            Icons.arrow_back_ios,
-            color: context.colors.textPrimary,
-          ),
+          icon: Icon(Icons.arrow_back_ios, color: context.colors.textPrimary),
           onPressed: () {
             Navigator.pop(context);
           },
@@ -168,7 +165,9 @@ class _ResultScreenState extends State<ResultScreen> {
                         decoration: BoxDecoration(
                           color: context.colors.surface,
                           borderRadius: BorderRadius.circular(16),
-                          border: Border.all(color: context.colors.borderSubtle),
+                          border: Border.all(
+                            color: context.colors.borderSubtle,
+                          ),
                         ),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -181,7 +180,9 @@ class _ResultScreenState extends State<ResultScreen> {
                                       Container(
                                         padding: const EdgeInsets.all(8),
                                         decoration: BoxDecoration(
-                                          color: Colors.teal.withValues(alpha: 0.12),
+                                          color: Colors.teal.withValues(
+                                            alpha: 0.12,
+                                          ),
                                           borderRadius: BorderRadius.circular(
                                             8,
                                           ),
@@ -201,8 +202,9 @@ class _ResultScreenState extends State<ResultScreen> {
                                             Text(
                                               'Proyek',
                                               style: TextStyle(
-                                                color:
-                                                    context.colors.textSecondary,
+                                                color: context
+                                                    .colors
+                                                    .textSecondary,
                                                 fontSize: 12,
                                               ),
                                             ),
@@ -228,7 +230,9 @@ class _ResultScreenState extends State<ResultScreen> {
                                       Container(
                                         padding: const EdgeInsets.all(8),
                                         decoration: BoxDecoration(
-                                          color: Colors.teal.withValues(alpha: 0.12),
+                                          color: Colors.teal.withValues(
+                                            alpha: 0.12,
+                                          ),
                                           borderRadius: BorderRadius.circular(
                                             8,
                                           ),
@@ -248,8 +252,9 @@ class _ResultScreenState extends State<ResultScreen> {
                                             Text(
                                               'Nama File',
                                               style: TextStyle(
-                                                color:
-                                                    context.colors.textSecondary,
+                                                color: context
+                                                    .colors
+                                                    .textSecondary,
                                                 fontSize: 12,
                                               ),
                                             ),
@@ -302,10 +307,9 @@ class _ResultScreenState extends State<ResultScreen> {
                                                     Container(
                                                       height: 200,
                                                       width: double.infinity,
-                                                      color:
-                                                          context
-                                                              .colors
-                                                              .surfaceAlt,
+                                                      color: context
+                                                          .colors
+                                                          .surfaceAlt,
                                                       child: Icon(
                                                         Icons.broken_image,
                                                         size: 64,
@@ -347,7 +351,9 @@ class _ResultScreenState extends State<ResultScreen> {
                         decoration: BoxDecoration(
                           color: context.colors.surface,
                           borderRadius: BorderRadius.circular(16),
-                          border: Border.all(color: context.colors.borderSubtle),
+                          border: Border.all(
+                            color: context.colors.borderSubtle,
+                          ),
                         ),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -433,10 +439,9 @@ class _ResultScreenState extends State<ResultScreen> {
                                                     Container(
                                                       height: 200,
                                                       width: double.infinity,
-                                                      color:
-                                                          context
-                                                              .colors
-                                                              .surfaceAlt,
+                                                      color: context
+                                                          .colors
+                                                          .surfaceAlt,
                                                       child: Icon(
                                                         Icons.broken_image,
                                                         size: 64,
@@ -2063,9 +2068,7 @@ class _ResultScreenState extends State<ResultScreen> {
                     child: Container(
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(12),
-                        border: Border.all(
-                          color: context.colors.borderSubtle,
-                        ),
+                        border: Border.all(color: context.colors.borderSubtle),
                       ),
                       clipBehavior: Clip.antiAlias,
                       child: Stack(
@@ -2095,8 +2098,7 @@ class _ResultScreenState extends State<ResultScreen> {
                                           'Infografis tidak dapat dimuat',
                                           style: TextStyle(
                                             fontSize: 11,
-                                            color:
-                                                context.colors.textSecondary,
+                                            color: context.colors.textSecondary,
                                           ),
                                         ),
                                       ],
@@ -2404,8 +2406,8 @@ class _ResultScreenState extends State<ResultScreen> {
                           Icon(
                             Icons.info_outline,
                             size: 18,
-                            color: Theme.of(context).brightness ==
-                                    Brightness.dark
+                            color:
+                                Theme.of(context).brightness == Brightness.dark
                                 ? context.colors.warning
                                 : Colors.amber.shade900,
                           ),
@@ -2415,7 +2417,8 @@ class _ResultScreenState extends State<ResultScreen> {
                               advice.caveat!,
                               style: TextStyle(
                                 fontSize: 11,
-                                color: Theme.of(context).brightness ==
+                                color:
+                                    Theme.of(context).brightness ==
                                         Brightness.dark
                                     ? context.colors.warning
                                     : Colors.amber.shade900,
@@ -2449,10 +2452,7 @@ class _ResultScreenState extends State<ResultScreen> {
         Expanded(
           child: Text(
             label,
-            style: TextStyle(
-              fontSize: 12,
-              color: context.colors.textSecondary,
-            ),
+            style: TextStyle(fontSize: 12, color: context.colors.textSecondary),
             overflow: TextOverflow.ellipsis,
           ),
         ),
