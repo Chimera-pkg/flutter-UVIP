@@ -537,25 +537,34 @@ class _AiCamScreenState extends State<AiCamScreen> with WidgetsBindingObserver {
   }
 
   void _showTutorialPopup() {
+    bool showVideoTutorial = false;
     showDialog(
       context: context,
-      builder: (dialogContext) => Dialog(
-        backgroundColor: Colors.transparent,
-        insetPadding: const EdgeInsets.all(16),
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(16),
-          child: Container(
-            color: Colors.black,
-            child: Stack(
-              children: [
-                InteractiveViewer(
-                  minScale: 1.0,
-                  maxScale: 4.0,
-                  child: Image.asset(
-                    'assets/tutorial.jpeg',
-                    fit: BoxFit.contain,
+      builder: (dialogContext) => StatefulBuilder(
+        builder: (context, setDialogState) => Dialog(
+          backgroundColor: Colors.transparent,
+          insetPadding: const EdgeInsets.all(16),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(16),
+            child: Container(
+              color: Colors.black,
+              child: Stack(
+                children: [
+                  GestureDetector(
+                    onTap: () => setDialogState(
+                      () => showVideoTutorial = !showVideoTutorial,
+                    ),
+                    child: InteractiveViewer(
+                      minScale: 1.0,
+                      maxScale: 4.0,
+                      child: Image.asset(
+                        showVideoTutorial
+                            ? 'assets/tutorial_video.jpg'
+                            : 'assets/tutorial.jpeg',
+                        fit: BoxFit.contain,
+                      ),
+                    ),
                   ),
-                ),
                 Positioned(
                   top: 8,
                   right: 8,
@@ -580,7 +589,8 @@ class _AiCamScreenState extends State<AiCamScreen> with WidgetsBindingObserver {
           ),
         ),
       ),
-    );
+    ),
+  );
   }
 
   @override
